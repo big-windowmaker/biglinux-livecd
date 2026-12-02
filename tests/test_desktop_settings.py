@@ -267,12 +267,15 @@ def test_language_also_replaces_the_boot_language_for_new_logins(tmp_path, monke
     monkeypatch.setattr(
         service,
         "_run_command",
-        lambda command, **kwargs: calls.append((command, kwargs)),
+        lambda command, **kwargs: calls.append((command, kwargs)) or (True, ""),
     )
     service.apply_language_settings("pt_BR", "America/Sao_Paulo")
     sed = [c for c, kw in calls if c[0] == "sed"]
     assert len(sed) == 1
-    assert [kw for c, kw in calls if c[0] == "sed"] == [{"as_root": True}]
+    # synchronous: the wizard's single worker keeps quick changes in order
+    assert [kw for c, kw in calls if c[0] == "sed"] == [
+        {"as_root": True, "wait_for_completion": True}
+    ]
     assert sed[0][-1] == "/etc/environment"
 
     environment = tmp_path / "environment"

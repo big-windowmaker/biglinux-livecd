@@ -257,9 +257,11 @@ class SystemService:
         # manjaro-live-base (util-live.sh) appends the boot language (lang= on
         # the kernel command line) to /etc/environment, which pam_env applies
         # on every login: without this, logging in again in the live session
-        # (log out, or switching to another session) falls back to it.
+        # (log out, or switching to another session) falls back to it. Run to
+        # completion: the wizard's single update worker then applies quick
+        # successive choices in order.
         if re.fullmatch(r"[a-z]{2,3}(_[A-Z]{2})?", lang_code):
-            self._run_command(
+            ok, error = self._run_command(
                 [
                     "sed",
                     "-i",
@@ -267,7 +269,10 @@ class SystemService:
                     "/etc/environment",
                 ],
                 as_root=True,
+                wait_for_completion=True,
             )
+            if not ok:
+                logger.error(f"Could not set LANG in /etc/environment: {error}")
 
     def apply_keyboard_layout(self, layout: str):
         """Applies the selected keyboard layout."""
