@@ -253,3 +253,37 @@ def test_gtk4_settings_never_get_the_dark_theme_key(
     assert "prefer-dark-theme" not in gtk4_text
     assert "gtk-theme-name=adw-gtk3-dark" in gtk4_text
     assert "gtk-icon-theme-name=bigicons-papient-dark" in gtk4_text
+
+
+def test_language_also_replaces_the_boot_language_for_new_logins(tmp_path, monkeypatch):
+    """manjaro-live-base appends LANG=<boot lang> to /etc/environment; a new
+    login in the live session (pam_env) used it instead of the chosen one."""
+    import subprocess as sp
+
+    import services
+
+    service = services.SystemService(test_mode=True)
+    calls = []
+    monkeypatch.setattr(
+        service,
+        "_run_command",
+        lambda command, **kwargs: calls.append((command, kwargs)),
+    )
+    service.apply_language_settings("pt_BR", "America/Sao_Paulo")
+    sed = [c for c, kw in calls if c[0] == "sed"]
+    assert len(sed) == 1
+    assert [kw for c, kw in calls if c[0] == "sed"] == [{"as_root": True}]
+    assert sed[0][-1] == "/etc/environment"
+
+    environment = tmp_path / "environment"
+    environment.write_text(
+        "EDITOR=/usr/bin/nano\n#LANG=x\nLANG=en_US.UTF-8\n", encoding="utf-8"
+    )
+    sp.run(sed[0][:-1] + [str(environment)], check=True)
+    assert environment.read_text(encoding="utf-8") == (
+        "EDITOR=/usr/bin/nano\n#LANG=x\nLANG=pt_BR.UTF-8\n"
+    )
+
+    calls.clear()
+    service.apply_language_settings("pt_BR/../x", "UTC")
+    assert not [c for c, kw in calls if c[0] == "sed"]
