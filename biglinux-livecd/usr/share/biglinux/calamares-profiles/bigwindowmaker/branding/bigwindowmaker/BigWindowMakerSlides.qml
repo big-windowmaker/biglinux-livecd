@@ -21,7 +21,7 @@ Rectangle {
 
     width: parent ? parent.width : 800
     height: parent ? parent.height : 440
-    color: palette.window
+    color: systemPalette.window
 
     property bool activatedInCalamares: false
     property int current: 0
@@ -30,7 +30,7 @@ Rectangle {
     property bool gameFailed: false
     readonly property bool gameShown: !gameFailed && game.status === Loader.Ready && game.item !== null
 
-    SystemPalette { id: palette; colorGroup: SystemPalette.Active }
+    SystemPalette { id: systemPalette; colorGroup: SystemPalette.Active }
 
     readonly property var slides: [
         { pt: ["Bem-vindo ao Big WindowMaker",
@@ -104,13 +104,13 @@ Rectangle {
         anchors.centerIn: parent
         width: Math.min(parent.width - 48, 640)
         height: Math.min(parent.height - 32, 360)
-        color: palette.button
+        color: systemPalette.button
         border.width: 0
 
-        Rectangle { anchors { left: parent.left; right: parent.right; top: parent.top } height: 1; color: palette.light }
-        Rectangle { anchors { left: parent.left; top: parent.top; bottom: parent.bottom } width: 1; color: palette.light }
-        Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: palette.shadow }
-        Rectangle { anchors { right: parent.right; top: parent.top; bottom: parent.bottom } width: 1; color: palette.shadow }
+        Rectangle { anchors { left: parent.left; right: parent.right; top: parent.top } height: 1; color: systemPalette.light }
+        Rectangle { anchors { left: parent.left; top: parent.top; bottom: parent.bottom } width: 1; color: systemPalette.light }
+        Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: systemPalette.shadow }
+        Rectangle { anchors { right: parent.right; top: parent.top; bottom: parent.bottom } width: 1; color: systemPalette.shadow }
 
         // Title bar, as the focused window's in Window Maker.
         Rectangle {
@@ -150,16 +150,16 @@ Rectangle {
                 Text {
                     width: parent.width
                     text: (root.portuguese ? root.slides[root.current].pt : root.slides[root.current].en)[0]
-                    color: palette.buttonText
+                    color: systemPalette.buttonText
                     font.italic: true
                     font.pixelSize: 24
                     wrapMode: Text.WordWrap
                 }
-                Rectangle { width: parent.width; height: 1; color: palette.shadow }
+                Rectangle { width: parent.width; height: 1; color: systemPalette.shadow }
                 Text {
                     width: parent.width
                     text: (root.portuguese ? root.slides[root.current].pt : root.slides[root.current].en)[1]
-                    color: palette.buttonText
+                    color: systemPalette.buttonText
                     font.pixelSize: 15
                     wrapMode: Text.WordWrap
                     lineHeight: 1.15
@@ -178,8 +178,8 @@ Rectangle {
                     id: dot
                     required property int index
                     width: 10; height: 10
-                    color: dot.index === root.current ? palette.dark : palette.button
-                    border.color: palette.shadow
+                    color: dot.index === root.current ? systemPalette.dark : systemPalette.button
+                    border.color: systemPalette.shadow
                     border.width: 1
                     MouseArea { anchors.fill: parent; onClicked: root.current = dot.index }
                 }
