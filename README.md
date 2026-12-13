@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0--only-blue" alt="Licença GPL-3.0-only">
   <a href="https://github.com/biglinux/biglinux-livecd"><img src="https://img.shields.io/badge/upstream-BigLinux-2d85c6" alt="Upstream: BigLinux"></a>
-  <img src="https://img.shields.io/badge/ISO-Beta%201-2d85c6" alt="ISO Beta 1">
+  <img src="https://img.shields.io/badge/ISO-Beta-2d85c6" alt="ISO Beta">
 </p>
 
 <p align="center">
@@ -74,7 +74,7 @@ Kvantum da sessão.</sub>
   <sub>Sobre do assistente de instalação no perfil <code>bigwindowmaker</code></sub>
 </p>
 
-Na ISO de teste (Alpha, máquina virtual, 06/11/2026):
+Na ISO (Beta 1, máquina virtual, 27/11/2026):
 
 | | |
 |---|---|
