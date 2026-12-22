@@ -94,7 +94,7 @@ Calamares com o perfil.
 | Etapa | Módulos do `settings.conf` |
 |---|---|
 | Páginas | `welcomeq` → `locale` → `keyboard` → `partition` → `usersq` → `summaryq` |
-| Instalação | `partition`, `luks-pbkdf`, `mount`, `unpackfs`, `networkcfg`, `machineid`, `fstab`, `locale`, `keyboard`, `packages`, `localecfg`, LUKS, `initcpiocfg`, `initcpio`, `usersq`, `displaymanager`, `shellprocess@drivers` (`big-driver-manager-cli gpu install`, no lugar do `mhwdcfg`), `hwclock`, `services`, `grubcfg`, `bootloader`, `grubcfg-fix`, `postcfg`, `btrfs-fix`, `umount` |
+| Instalação | `partition`, `luks-pbkdf`, `filesystem-names`, `mount`, `unpackfs`, `networkcfg`, `machineid`, `fstab`, `locale`, `keyboard`, `packages`, `localecfg`, LUKS, `initcpiocfg`, `initcpio`, `usersq`, `displaymanager`, `shellprocess@drivers` (`big-driver-manager-cli gpu install`, no lugar do `mhwdcfg`), `hwclock`, `services`, `grubcfg`, `bootloader`, `grubcfg-fix`, `postcfg`, `btrfs-fix`, `umount` |
 | Fim | `finishedq` |
 
 | Branding (`branding.desc`) | |
@@ -254,6 +254,7 @@ are kept in step by hand.
 | `btrfs-fix` | Applies the Btrfs layout and mount options the installed system expects |
 | `grubcfg-fix` | Adjusts the generated GRUB configuration |
 | `luks-pbkdf` | Lowers the Argon2id cost of the volume GRUB unlocks, so the passphrase prompt answers quickly |
+| `filesystem-names` | Turns the filesystem names kpmcore displays into the ones the later jobs compare with |
 
 ## Configuration storage
 

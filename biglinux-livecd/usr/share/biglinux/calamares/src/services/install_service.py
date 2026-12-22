@@ -128,7 +128,7 @@ class InstallService:
             return True
 
         content = read_text_file(destination)
-        setting = 'defaultFileSystemType:  "btrfs"'
+        setting = 'defaultFileSystemType:  "Btrfs"'
         if content is None or setting not in content:
             self.logger.error("Could not read a valid partition configuration")
             return False

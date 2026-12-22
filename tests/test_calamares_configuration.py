@@ -47,7 +47,7 @@ def test_unpack_configuration_propagates_write_failure(monkeypatch) -> None:
 
 def test_ext4_configuration_rejects_read_failure(monkeypatch, tmp_path: Path) -> None:
     source = tmp_path / "partition-template.conf"
-    source.write_text('defaultFileSystemType:  "btrfs"\n', encoding="utf-8")
+    source.write_text('defaultFileSystemType:  "Btrfs"\n', encoding="utf-8")
     output = tmp_path / "partition.conf"
     monkeypatch.setattr(install_service, "PARTITION_CONF_FILE", source)
     monkeypatch.setitem(install_service.CALAMARES_CONFIGS, "partition", output)
@@ -583,7 +583,7 @@ def test_custom_jobs_have_mapping_configuration_files() -> None:
     profiles = REPOSITORY / "biglinux-livecd/usr/share/biglinux/calamares-profiles"
 
     for profile in ("bigcommunity", "biglinux", "xivastudio"):
-        for module in ("grubcfg-fix", "btrfs-fix"):
+        for module in ("grubcfg-fix", "btrfs-fix", "filesystem-names"):
             configuration_file = profiles / profile / "modules" / f"{module}.conf"
             assert yaml.safe_load(configuration_file.read_text(encoding="utf-8")) == {}
 
