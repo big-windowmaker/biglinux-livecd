@@ -583,7 +583,12 @@ def test_custom_jobs_have_mapping_configuration_files() -> None:
     profiles = REPOSITORY / "biglinux-livecd/usr/share/biglinux/calamares-profiles"
 
     for profile in ("bigcommunity", "biglinux", "xivastudio"):
-        for module in ("grubcfg-fix", "btrfs-fix", "filesystem-names"):
+        for module in (
+            "grubcfg-fix",
+            "btrfs-fix",
+            "filesystem-names",
+            "mount-check",
+        ):
             configuration_file = profiles / profile / "modules" / f"{module}.conf"
             assert yaml.safe_load(configuration_file.read_text(encoding="utf-8")) == {}
 
