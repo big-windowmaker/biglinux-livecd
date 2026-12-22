@@ -168,6 +168,23 @@ def test_packages_configuration_yaml_and_invalid_name(
     assert not install_service.InstallService._configure_package_settings(owner)
 
 
+def test_packages_are_removed_offline(monkeypatch: pytest.MonkeyPatch) -> None:
+    written = {}
+    monkeypatch.setattr(
+        install_service,
+        "write_text_file",
+        lambda content, _path: written.update(yaml.safe_load(content)) or True,
+    )
+    config = install_service.InstallationConfig(packages_to_remove=["old-package"])
+    owner = SimpleNamespace(_current_config=config)
+    assert install_service.InstallService._configure_package_settings(owner)
+    assert written["skip_if_no_internet"] is False
+
+    config.packages_to_install = ["new-package"]
+    assert install_service.InstallService._configure_package_settings(owner)
+    assert written["skip_if_no_internet"] is True
+
+
 def test_pacman_required_by_parses_wrapped_values(monkeypatch) -> None:
     output = (
         "Name            : libreoffice-fresh\n"
