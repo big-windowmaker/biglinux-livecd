@@ -24,7 +24,8 @@ Page {
     }
 
     // One badge per step of the summary, in that step's own colour. The order
-    // is the show sequence of settings.conf, which is what fills the model.
+    // is the show sequence of settings.conf, which is what fills the model;
+    // the account card comes after it.
     function badgeIcon(index) {
         if (index === 0) return "visuals/badge-location.svg"
         if (index === 1) return "visuals/badge-keyboard.svg"
@@ -71,11 +72,23 @@ Page {
         return String(region) + "/" + String(zone)
     }
 
-    // The users module leaves this key unset while the box is unchecked.
-    function automaticLogin() {
-        return Global.value("autoLoginUser")
-            ? root.tr("Automatic login is on: anyone with physical access to this computer can enter the account without the password.")
-            : root.tr("Automatic login is off: the password is asked when the computer starts.")
+    // The users page adds nothing to the summary model, so its choices come
+    // from what it stored. autoLoginUser is unset while the box is unchecked.
+    function accountSummary() {
+        return escapeHtml(Global.value("fullname") || "")
+            + " (" + escapeHtml(Global.value("username") || "") + ")<br/>"
+            + (Global.value("autoLoginUser")
+                ? root.tr("Automatic login is on: anyone with physical access to this computer can enter the account without the password.")
+                : root.tr("Automatic login is off: the password is asked when the computer starts."))
+    }
+
+    property string account: accountSummary()
+
+    // The model is refilled each time the page is shown; the stored values
+    // announce no change.
+    Connections {
+        target: config.summaryModel
+        function onModelReset() { root.account = root.accountSummary() }
     }
 
     function cleanSummary(index, message) {
@@ -95,8 +108,6 @@ Page {
             // useful choice for the installation review.
             return lines.slice(1).join("<br/>")
         }
-
-        if (index === 3) return lines.concat(automaticLogin()).join("<br/>")
 
         return String(message)
     }
@@ -125,6 +136,61 @@ Page {
     readonly property bool darkPalette: palette.window.hslLightness < 0.5
     readonly property color secondaryText: Qt.tint(palette.window, Qt.rgba(
         palette.windowText.r, palette.windowText.g, palette.windowText.b, 0.72))
+
+    component SummaryCard: TintedFrame {
+        id: card
+
+        property int badge
+        property string heading
+        property string body
+
+        padding: 12
+
+        RowLayout {
+            anchors.fill: parent
+            spacing: 14
+
+            Rectangle {
+                Layout.preferredWidth: 40
+                Layout.preferredHeight: 40
+                Layout.alignment: Qt.AlignTop
+                radius: 20
+                color: root.badgeTint(card.badge)
+
+                IconImage {
+                    anchors.centerIn: parent
+                    width: 22
+                    height: 22
+                    source: root.badgeIcon(card.badge)
+                    color: root.badgeInk(card.badge)
+                    sourceSize.width: width
+                    sourceSize.height: height
+                    fillMode: Image.PreserveAspectFit
+                    smooth: true
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 4
+
+                Label {
+                    Layout.fillWidth: true
+                    text: card.heading
+                    font.pixelSize: Math.max(16, Math.round(Qt.application.font.pointSize * 1.45))
+                    font.weight: Font.DemiBold
+                    wrapMode: Text.WordWrap
+                }
+                Label {
+                    Layout.fillWidth: true
+                    text: card.body
+                    textFormat: Text.RichText
+                    wrapMode: Text.WordWrap
+                    onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+                }
+            }
+        }
+    }
 
     padding: 24
     background: Rectangle { color: root.palette.window }
@@ -277,6 +343,7 @@ Page {
         }
 
         ListView {
+            id: choices
             Layout.fillWidth: true
             Layout.fillHeight: true
             model: config.summaryModel
@@ -285,57 +352,28 @@ Page {
             boundsBehavior: Flickable.StopAtBounds
             ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
 
-            delegate: TintedFrame {
+            delegate: SummaryCard {
                 required property int index
                 required property string title
                 required property string message
 
-                width: ListView.view.width
-                padding: 12
+                width: choices.width
+                badge: index
+                heading: title
+                body: root.cleanSummary(index, message)
+            }
 
-                RowLayout {
-                    anchors.fill: parent
-                    spacing: 14
+            footer: Item {
+                width: choices.width
+                height: accountCard.implicitHeight + choices.spacing
 
-                    Rectangle {
-                        Layout.preferredWidth: 40
-                        Layout.preferredHeight: 40
-                        Layout.alignment: Qt.AlignTop
-                        radius: 20
-                        color: root.badgeTint(index)
-
-                        IconImage {
-                            anchors.centerIn: parent
-                            width: 22
-                            height: 22
-                            source: root.badgeIcon(index)
-                            color: root.badgeInk(index)
-                            sourceSize.width: width
-                            sourceSize.height: height
-                            fillMode: Image.PreserveAspectFit
-                            smooth: true
-                        }
-                    }
-
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        spacing: 4
-
-                        Label {
-                            Layout.fillWidth: true
-                            text: title
-                            font.pixelSize: Math.max(16, Math.round(Qt.application.font.pointSize * 1.45))
-                            font.weight: Font.DemiBold
-                            wrapMode: Text.WordWrap
-                        }
-                        Label {
-                            Layout.fillWidth: true
-                            text: root.cleanSummary(index, message)
-                            textFormat: Text.RichText
-                            wrapMode: Text.WordWrap
-                            onLinkActivated: function(link) { Qt.openUrlExternally(link) }
-                        }
-                    }
+                SummaryCard {
+                    id: accountCard
+                    y: choices.spacing
+                    width: parent.width
+                    badge: 3
+                    heading: root.tr("User account")
+                    body: root.account
                 }
             }
         }
