@@ -10,8 +10,9 @@ import "i18n.js" as I18n
 Rectangle {
     id: root
 
-    // Calamares fixes the sidebar width (qBound(100, fontHeight * 12, 190)),
-    // so this is a floor, not a request: the layout must fit ~190 pixels.
+    // Calamares fixes the sidebar width: 190 pixels, or 100 in a window
+    // narrower than 1024, where the fixed size map of the location page takes
+    // the rest. At 100 each step has its name under the marker.
     implicitWidth: 190
     Layout.preferredWidth: 190
     Layout.minimumWidth: 190
@@ -27,8 +28,9 @@ Rectangle {
     readonly property int stepHeight: Math.max(
         46, Math.min(64, Math.floor(stepList.height / root.stepCount))
     )
+    readonly property bool compact: width < 150
     readonly property int markerColumnWidth: 34
-    readonly property int markerSize: 30
+    readonly property int markerSize: compact ? 26 : 30
 
     readonly property int currentStep: Math.max(0, ViewManager.currentStepIndex)
     readonly property int stepCount: Math.max(1, stepList.count)
@@ -122,8 +124,8 @@ Rectangle {
         id: panel
 
         anchors.fill: parent
-        anchors.leftMargin: 10
-        anchors.rightMargin: 6
+        anchors.leftMargin: root.compact ? 4 : 10
+        anchors.rightMargin: root.compact ? 2 : 6
         anchors.topMargin: 14
         anchors.bottomMargin: 14
         radius: 0
@@ -244,13 +246,17 @@ Rectangle {
                         border.color: root.currentOutline
                     }
 
-                    RowLayout {
+                    GridLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 6
-                        anchors.rightMargin: 6
-                        spacing: 7
+                        anchors.leftMargin: root.compact ? 2 : 6
+                        anchors.rightMargin: root.compact ? 2 : 6
+                        anchors.bottomMargin: root.compact ? 5 : 0
+                        columns: root.compact ? 1 : 2
+                        columnSpacing: 7
+                        rowSpacing: 0
 
                         Item {
+                            Layout.alignment: Qt.AlignHCenter
                             Layout.preferredWidth: root.markerColumnWidth
                             Layout.fillHeight: true
 
@@ -259,7 +265,7 @@ Rectangle {
                                 anchors.top: parent.top
                                 height: (parent.height - root.markerSize) / 2
                                 width: 2
-                                visible: index > 0
+                                visible: index > 0 && !root.compact
                                 color: stepDelegate.isCompleted
                                     || stepDelegate.isCurrent
                                     ? root.trackDone
@@ -271,7 +277,7 @@ Rectangle {
                                 anchors.bottom: parent.bottom
                                 height: (parent.height - root.markerSize) / 2
                                 width: 2
-                                visible: index < stepList.count - 1
+                                visible: index < stepList.count - 1 && !root.compact
                                 color: stepDelegate.isCompleted
                                     ? root.trackDone
                                     : root.hairline
@@ -346,8 +352,11 @@ Rectangle {
                                 color: stepDelegate.isCurrent
                                     ? root.primaryText
                                     : root.secondaryText
-                                font.pixelSize: 14
-                                font.letterSpacing: 0.15
+                                horizontalAlignment: root.compact
+                                    ? Text.AlignHCenter
+                                    : Text.AlignLeft
+                                font.pixelSize: root.compact ? 11 : 14
+                                font.letterSpacing: root.compact ? 0 : 0.15
                                 font.weight: stepDelegate.isCurrent
                                     ? Font.DemiBold
                                     : Font.Normal
@@ -364,12 +373,14 @@ Rectangle {
                 Layout.rightMargin: 18
                 Layout.topMargin: 12
                 Layout.preferredHeight: 1
+                visible: !root.compact
                 color: root.hairline
             }
 
             Label {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 12
+                visible: !root.compact
                 // Shown without the scheme, and read from the branding so it
                 // never drifts from productUrl.
                 text: Branding.string(Branding.ProductUrl)

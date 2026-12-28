@@ -100,10 +100,10 @@ Rectangle {
 
         Rectangle {
             Layout.fillWidth: true
-            Layout.maximumHeight: 40
+            Layout.maximumHeight: 48
             Layout.alignment: Qt.AlignVCenter
             visible: root.onPartitionStep
-            implicitHeight: encryptionHint.implicitHeight + 12
+            implicitHeight: encryptionHint.implicitHeight + 10
             radius: 6
             color: Qt.rgba(0.85, 0.33, 0.10, 0.12)
             border.width: 1
@@ -119,6 +119,8 @@ Rectangle {
                 anchors.leftMargin: 10
                 anchors.rightMargin: 10
                 verticalAlignment: Text.AlignVCenter
+                wrapMode: Text.WordWrap
+                maximumLineCount: 2
                 elide: Text.ElideRight
                 text: root.tr("If you encrypt the disk, the password cannot have accents or the letter c-cedilla")
                 color: palette.windowText
