@@ -5,7 +5,10 @@
  * QML shell and the QWidget partition page look like parts of one desktop app.
  */
 
+/* Calamares asks for up to 1024 pixels of width; on Wayland the docks take part of them. */
 #mainApp {
+    min-width: 800px;
+    min-height: 520px;
     color: palette(window-text);
     background-color: palette(window);
 }

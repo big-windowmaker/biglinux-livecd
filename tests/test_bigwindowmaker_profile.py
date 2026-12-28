@@ -86,6 +86,20 @@ def test_classic_slideshow_and_colors() -> None:
     assert style["SidebarBackground"].upper() == "#AEAAAE"
 
 
+def test_installer_window_fits_between_the_docks() -> None:
+    # 1024x768 menos o Dock e o Clip (64 px cada), o Dock com abas (114 px) e a
+    # moldura da janela.
+    window = re.search(
+        r"#mainApp \{(.*?)\}",
+        (BRANDING / "stylesheet.qss").read_text(encoding="utf-8"),
+        re.DOTALL,
+    )
+    assert window is not None
+    sizes = dict(re.findall(r"min-(width|height): (\d+)px", window[1]))
+    assert int(sizes["width"]) <= 894
+    assert int(sizes["height"]) <= 619
+
+
 def test_no_bigcommunity_text_left() -> None:
     for path in BRANDING.rglob("*"):
         if path.suffix not in {".qml", ".qss", ".desc", ".js"}:
@@ -152,29 +166,41 @@ def test_installer_secondary_text_and_inks_meet_aa() -> None:
     for page in BRANDING.glob("*.qml"):
         text = page.read_text(encoding="utf-8")
         assert "color: root.palette.placeholderText" not in text, page.name
-        assert "color: mandatory ? root.palette.windowText : root.palette.placeholderText" not in text
+        assert (
+            "color: mandatory ? root.palette.windowText : root.palette.placeholderText"
+            not in text
+        )
     header = (BRANDING / "components/PageHeader.qml").read_text(encoding="utf-8")
     assert "descriptionColor: palette.placeholderText" not in header
     # Texts: 4.5:1 on their palette; line icons: 3:1.
     users = (BRANDING / "usersq.qml").read_text(encoding="utf-8")
     summary = (BRANDING / "summaryq.qml").read_text(encoding="utf-8")
     finished = (BRANDING / "finishedq.qml").read_text(encoding="utf-8")
-    pairs = re.findall(r'(\w+Ink|accentColor): darkPalette \? "(#[0-9a-f]{6})" : "(#[0-9a-f]{6})"', users)
+    pairs = re.findall(
+        r'(\w+Ink|accentColor): darkPalette \? "(#[0-9a-f]{6})" : "(#[0-9a-f]{6})"',
+        users,
+    )
     assert {name for name, _, _ in pairs} == {"accentInk", "goodInk", "badInk"}
     for name, dark, light in pairs:
         need = 3.0 if name == "accentInk" else 4.5
         assert _ratio(dark, DARK_WINDOW) >= need, name
         assert _ratio(light, LIGHT_WINDOW) >= need, name
-    inks = re.findall(r'darkPalette \? "(#[0-9a-f]{6})" : "(#[0-9a-f]{6})"', summary + finished)
+    inks = re.findall(
+        r'darkPalette \? "(#[0-9a-f]{6})" : "(#[0-9a-f]{6})"', summary + finished
+    )
     assert len(inks) >= 6
     for dark, light in inks:
-        assert _ratio(dark, DARK_WINDOW) >= 3.0 and _ratio(light, LIGHT_WINDOW) >= 3.0, (dark, light)
+        assert (
+            _ratio(dark, DARK_WINDOW) >= 3.0 and _ratio(light, LIGHT_WINDOW) >= 3.0
+        ), (dark, light)
 
 
 def test_installed_system_enables_big_wm_units() -> None:
     # enable_systemd do iso-profiles só vale na live; o sistema instalado
     # recebe só o que o módulo services lista.
-    units = yaml.safe_load((PROFILE / "modules/services.conf").read_text(encoding="utf-8"))["units"]
+    units = yaml.safe_load(
+        (PROFILE / "modules/services.conf").read_text(encoding="utf-8")
+    )["units"]
     enabled = {u["name"] for u in units if u["action"] == "enable"}
     assert {"big-wm-intel-gen4", "big-wm-grub-resolucao"} <= enabled
 
@@ -182,7 +208,9 @@ def test_installed_system_enables_big_wm_units() -> None:
 def test_installed_system_enables_only_units_of_this_edition() -> None:
     # Unidades de outras edições só geravam erros no log do Calamares
     # ("Unit sddm.service does not exist", lightdm contra o alias do wdm).
-    units = yaml.safe_load((PROFILE / "modules/services.conf").read_text(encoding="utf-8"))["units"]
+    units = yaml.safe_load(
+        (PROFILE / "modules/services.conf").read_text(encoding="utf-8")
+    )["units"]
     enabled = [u["name"] for u in units if u["action"] == "enable"]
     managers = [n for n in enabled if n in {"wdm", "sddm", "gdm", "lightdm"}]
     assert managers == ["wdm"]
@@ -193,7 +221,9 @@ def test_installed_system_does_not_enable_dnsmasq() -> None:
     # Com a configuração padrão o dnsmasq escutava em todas as interfaces e
     # respondia DNS a qualquer máquina da rede; o sistema resolve pelo
     # resolv.conf do NetworkManager e não o usa.
-    units = yaml.safe_load((PROFILE / "modules/services.conf").read_text(encoding="utf-8"))["units"]
+    units = yaml.safe_load(
+        (PROFILE / "modules/services.conf").read_text(encoding="utf-8")
+    )["units"]
     assert "dnsmasq" not in {u["name"] for u in units}
     enabled = {u["name"] for u in units if u["action"] == "enable"}
     assert {"ufw", "smb", "nmb"} <= enabled
