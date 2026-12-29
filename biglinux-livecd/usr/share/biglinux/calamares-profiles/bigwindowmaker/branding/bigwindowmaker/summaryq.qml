@@ -76,19 +76,22 @@ Page {
     // from what it stored. autoLoginUser is unset while the box is unchecked.
     function accountSummary() {
         return escapeHtml(Global.value("fullname") || "")
-            + " (" + escapeHtml(Global.value("username") || "") + ")<br/>"
-            + (Global.value("autoLoginUser")
-                ? root.tr("Automatic login is on: anyone with physical access to this computer can enter the account without the password.")
-                : root.tr("Automatic login is off: the password is asked when the computer starts."))
+            + " (" + escapeHtml(Global.value("username") || "") + ")"
+            + (automaticLogin ? "" : "<br/>"
+                + root.tr("Automatic login is off: the password is asked when the computer starts."))
     }
 
+    property bool automaticLogin: !!Global.value("autoLoginUser")
     property string account: accountSummary()
 
     // The model is refilled each time the page is shown; the stored values
     // announce no change.
     Connections {
         target: config.summaryModel
-        function onModelReset() { root.account = root.accountSummary() }
+        function onModelReset() {
+            root.automaticLogin = !!Global.value("autoLoginUser")
+            root.account = root.accountSummary()
+        }
     }
 
     function cleanSummary(index, message) {
@@ -334,6 +337,24 @@ Page {
             }
         }
 
+        // Outside the list for the same reason as the panel above.
+        TintedFrame {
+            Layout.fillWidth: true
+            visible: root.automaticLogin
+            padding: 8
+            leftPadding: 13
+            rightPadding: 13
+            tint: root.warnTint
+            line: root.warnLine
+
+            Label {
+                objectName: "automaticLoginWarning"
+                anchors.fill: parent
+                text: root.tr("Automatic login is on: anyone with physical access to this computer can enter the account without the password.")
+                wrapMode: Text.WordWrap
+            }
+        }
+
         Label {
             Layout.fillWidth: true
             visible: config.message !== ""
@@ -350,7 +371,22 @@ Page {
             clip: true
             spacing: 8
             boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+            ScrollBar.vertical: ScrollBar { id: scrollBar; policy: ScrollBar.AsNeeded }
+
+            activeFocusOnTab: contentHeight > height
+            keyNavigationEnabled: false
+            Keys.onUpPressed: scrollBar.decrease()
+            Keys.onDownPressed: scrollBar.increase()
+
+            Rectangle {
+                parent: choices
+                anchors.fill: parent
+                z: 1
+                visible: choices.activeFocus
+                color: "transparent"
+                border.width: 2
+                border.color: palette.highlight
+            }
 
             delegate: SummaryCard {
                 required property int index

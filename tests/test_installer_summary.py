@@ -21,10 +21,13 @@ PAGE = (
 # account page and forward again does.
 HARNESS = """
 import sys
-from PySide6.QtCore import Property, QAbstractListModel, QObject, QUrl, Slot
+from PySide6.QtCore import (
+    Property, QAbstractListModel, QObject, QPointF, Qt, QUrl, Slot
+)
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import qmlRegisterSingletonInstance
 from PySide6.QtQuick import QQuickView
+from PySide6.QtTest import QTest
 
 TITLE, MESSAGE = 257, 258
 
@@ -47,7 +50,7 @@ class Summary(QAbstractListModel):
     def rowCount(self, parent=None):
         return len(self.titles)
     def data(self, index, role):
-        return self.titles[index.row()] if role == TITLE else "done<br/>"
+        return self.titles[index.row()] if role == TITLE else "done<br/>" * 5
     def show(self):
         self.beginResetModel()
         self.titles = ("Location", "Keyboard", "Partitions")
@@ -57,8 +60,20 @@ class Config(QObject):
     message = Property(str, lambda self: "overview", constant=True)
     summaryModel = Property(QObject, lambda self: summary, constant=True)
 
+# Whole inside every item that clips it (the list).
+def shown(item):
+    top = item.mapToScene(QPointF(0, 0)).y()
+    bottom = top + item.height()
+    while item:
+        if item.clip():
+            start = item.mapToScene(QPointF(0, 0)).y()
+            if top < start or bottom > start + item.height():
+                return False
+        item = item.parentItem()
+    return True
+
 def texts(item):
-    own = item.property("text") if item.isVisible() else None
+    own = item.property("text") if item.isVisible() and shown(item) else None
     return [str(own or "")] + [t for child in item.childItems() for t in texts(child)]
 
 app = QGuiApplication(sys.argv)
@@ -68,7 +83,8 @@ qmlRegisterSingletonInstance(QObject, "io.calamares.ui", 1, 0, "Branding", brand
 view = QQuickView()
 view.rootContext().setContextProperty("config", config)
 view.setResizeMode(QQuickView.ResizeMode.SizeRootObjectToView)
-view.resize(800, 700)
+# The default installer window, without its side bar and buttons.
+view.resize(810, 536)
 view.setSource(QUrl.fromLocalFile(sys.argv[1]))
 view.show()
 for account in (
@@ -79,6 +95,14 @@ for account in (
     summary.show()
     view.grabWindow()
     print(" ".join(texts(view.rootObject())))
+view.requestActivate()
+# The page, then the list.
+QTest.keyClick(view, Qt.Key.Key_Tab)
+QTest.keyClick(view, Qt.Key.Key_Tab)
+for _step in range(20):
+    QTest.keyClick(view, Qt.Key.Key_Down)
+view.grabWindow()
+print(" ".join(texts(view.rootObject())))
 """
 
 
@@ -99,7 +123,9 @@ def test_summary_follows_the_account_page() -> None:
         timeout=60,
     )
     pages = result.stdout.splitlines()
-    assert len(pages) == 2, result.stderr
-    assert "&lt;b&gt;Ana (ana)" in pages[0] and "Automatic login is on:" in pages[0]
-    assert "(maria)" in pages[1] and "Automatic login is off:" in pages[1]
-    assert "Partitions" in pages[1]
+    assert len(pages) == 3, result.stderr
+    assert "Automatic login is on:" in pages[0]
+    assert "Automatic login" not in pages[1]
+    # The end of the list, reached with the keyboard.
+    assert "&lt;b&gt;Ana (maria)" in pages[2]
+    assert "Automatic login is off:" in pages[2]

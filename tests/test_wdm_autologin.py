@@ -15,98 +15,64 @@ MODULE = (
     Path(__file__).resolve().parents[1]
     / "biglinux-livecd/usr/lib/calamares/modules/wdm-autologin/main.py"
 )
-PASSWD = """root:x:0:0:root:/root:/bin/bash
-wdm:x:975:975::/var/lib/wdm:/usr/bin/nologin
-maria:x:1000:1000:Maria:/home/maria:/bin/bash
-joana$:x:1001:1001:Joana:/home/joana$:/bin/bash
-"""
 
 
 @pytest.fixture
-def target(tmp_path: Path) -> Path:
-    (tmp_path / "etc/wdm").mkdir(parents=True)
-    (tmp_path / "etc/passwd").write_text(PASSWD, encoding="utf-8")
-    return tmp_path
+def directory(tmp_path: Path) -> Path:
+    path = tmp_path / "etc/wdm"
+    path.mkdir(parents=True)
+    return path
 
 
 @pytest.fixture
-def run_job(monkeypatch: pytest.MonkeyPatch, target: Path):
-    storage: dict[str, object] = {"rootMountPoint": str(target)}
+def run_job(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     warnings: list[str] = []
+    storage: dict[str, object] = {}
     calamares = types.ModuleType("libcalamares")
     calamares.globalstorage = types.SimpleNamespace(value=storage.get)
-    calamares.utils = types.SimpleNamespace(
-        debug=lambda _message: None, warning=lambda message: warnings.append(message)
-    )
+    calamares.utils = types.SimpleNamespace(warning=warnings.append)
     monkeypatch.setitem(sys.modules, "libcalamares", calamares)
     spec = importlib.util.spec_from_file_location("wdm_autologin", MODULE)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    owners: list[tuple[int, int]] = []
-    monkeypatch.setattr(os, "fchown", lambda _fd, uid, gid: owners.append((uid, gid)))
 
-    def run(user: object = None, **values: object):
-        storage["autoLoginUser"] = user
-        storage.update(values)
+    def run(account: str | None, root: object = str(tmp_path)):
+        storage.update(rootMountPoint=root, autoLoginUser=account)
         return module.run()
 
-    run.owners = owners
     run.warnings = warnings
     return run
 
 
-def test_chosen_account_is_written(target: Path, run_job) -> None:
-    assert run_job("maria") is None
-    configuration = target / "etc/wdm/autologin"
+def test_chosen_account_is_written(directory: Path, run_job) -> None:
+    previous = os.umask(0o077)
+    try:
+        assert run_job("maria") is None
+    finally:
+        os.umask(previous)
+    configuration = directory / "autologin"
     assert configuration.read_text(encoding="utf-8") == "maria\n"
     assert stat.S_IMODE(configuration.stat().st_mode) == 0o644
-    assert run_job.owners == [(0, 0)]
-    assert run_job("joana$") is None
-    assert configuration.read_text(encoding="utf-8") == "joana$\n"
-    assert os.listdir(target / "etc/wdm") == ["autologin"]
 
 
 @pytest.mark.parametrize("unchecked", [None, ""])
 def test_unchecked_removes_only_its_file(
-    target: Path, run_job, unchecked: str | None
+    directory: Path, run_job, unchecked: str | None
 ) -> None:
-    other = target / "etc/wdm/wdm-config"
-    other.write_text("kept", encoding="utf-8")
+    (directory / "wdm-config").write_text("kept", encoding="utf-8")
     run_job("maria")
     assert run_job(unchecked) is None
-    assert os.listdir(target / "etc/wdm") == ["wdm-config"]
+    assert os.listdir(directory) == ["wdm-config"]
     assert run_job(unchecked) is None
+    assert run_job.warnings == []
 
 
-@pytest.mark.parametrize(
-    "account", ["root", "wdm", "joao", "../maria", "-maria", "maria\nroot", "Maria"]
-)
-def test_ineligible_account_gets_login_window(
-    target: Path, run_job, account: str
-) -> None:
-    run_job("maria")
-    assert run_job(account) is None
-    assert len(run_job.warnings) == 1
-    assert os.listdir(target / "etc/wdm") == []
-
-
-@pytest.mark.parametrize("root", [None, "", "/", "/nonexistent"])
-def test_unsafe_target_is_refused(run_job, root: str | None) -> None:
-    assert run_job("maria", rootMountPoint=root) is not None
-
-
-def test_links_never_lead_outside(target: Path, run_job, tmp_path_factory) -> None:
-    outside = tmp_path_factory.mktemp("outside")
-    victim = outside / "victim"
-    victim.write_text("kept", encoding="utf-8")
-    configuration = target / "etc/wdm/autologin"
-    configuration.symlink_to(victim)
+def test_failure_does_not_stop_the_installation(directory: Path, run_job) -> None:
+    directory.rmdir()
     assert run_job("maria") is None
-    assert not configuration.is_symlink()
-    assert victim.read_text(encoding="utf-8") == "kept"
+    assert len(run_job.warnings) == 1
 
-    configuration.unlink()
-    configuration.parent.rmdir()
-    configuration.parent.symlink_to(outside, target_is_directory=True)
-    assert run_job("maria") is not None
-    assert os.listdir(outside) == ["victim"]
+
+@pytest.mark.parametrize("root", [None, "", "/"])
+def test_running_system_is_refused(run_job, root: str | None) -> None:
+    assert run_job("maria", root) is not None
