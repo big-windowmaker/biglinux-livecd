@@ -782,7 +782,10 @@ def test_every_module_named_in_a_sequence_exists() -> None:
                     assert module in available, f"{settings_file}: no module {module}"
 
 
-@pytest.mark.parametrize(("profile", "floor"), [("biglinux", 43), ("bigcommunity", 35)])
+@pytest.mark.parametrize(
+    ("profile", "floor"),
+    [("biglinux", 43), ("bigcommunity", 35), ("bigwindowmaker", 35)],
+)
 def test_branding_catalog_covers_every_string_and_language(
     profile: str, floor: int
 ) -> None:

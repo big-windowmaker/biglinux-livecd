@@ -254,7 +254,9 @@ def test_automatic_login_reaches_only_wdm() -> None:
     assert "displaymanager" not in jobs
     assert not (PROFILE / "modules/displaymanager.conf").exists()
     assert jobs.index("usersq") < jobs.index("wdm-autologin") < jobs.index("umount")
-    users = yaml.safe_load((PROFILE / "modules/usersq.conf").read_text(encoding="utf-8"))
+    users = yaml.safe_load(
+        (PROFILE / "modules/usersq.conf").read_text(encoding="utf-8")
+    )
     assert users["doAutologin"] is False
 
 

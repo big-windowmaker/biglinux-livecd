@@ -14,6 +14,7 @@ TARGETS = (
     (ROOT / "biglinux-livecd/usr/lib/calamares/modules/mount-check/main.py", None),
     (ROOT / "biglinux-livecd/usr/lib/calamares/modules/grubcfg-fix/main.py", None),
     (ROOT / "biglinux-livecd/usr/lib/calamares/modules/luks-pbkdf/main.py", None),
+    (ROOT / "biglinux-livecd/usr/lib/calamares/modules/wdm-autologin/main.py", None),
     (
         ROOT / "biglinux-livecd/usr/share/biglinux/livecd/main.py",
         ROOT / "biglinux-livecd/usr/share/biglinux/livecd",
