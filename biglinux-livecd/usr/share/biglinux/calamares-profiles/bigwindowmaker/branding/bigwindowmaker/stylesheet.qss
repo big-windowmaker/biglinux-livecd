@@ -92,6 +92,14 @@ PartitionLabelsView {
     background-color: #ffffff;
 }
 
+/* These dialogs open 689 pixels tall, which on a 768 pixel screen puts OK and
+ * Cancel behind the Dock (it leaves 654, title bar included). Their list of
+ * flags scrolls, so it takes the cut. */
+CreatePartitionDialog,
+EditExistingPartitionDialog {
+    max-height: 600px;
+}
+
 /* The disk passphrase field belongs to the partition module, so its labels and
  * layout are not ours to change. Its container is a plain QWidget subclass
  * without WA_StyledBackground, which means a background or a border set on the

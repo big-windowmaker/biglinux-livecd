@@ -128,7 +128,7 @@ class InstallService:
             return True
 
         content = read_text_file(destination)
-        setting = 'defaultFileSystemType:  "btrfs"'
+        setting = 'defaultFileSystemType:  "Btrfs"'
         if content is None or setting not in content:
             self.logger.error("Could not read a valid partition configuration")
             return False
@@ -164,11 +164,13 @@ unpack:
             self.logger.error("Package configuration contains an invalid name")
             return False
 
-        content = """---
+        # Removing works offline: only an installation needs the network.
+        needs_network = bool(self._current_config.packages_to_install)
+        content = f"""---
 
 backend: pacman
 
-skip_if_no_internet: true
+skip_if_no_internet: {str(needs_network).lower()}
 update_db: false
 update_system: false
 

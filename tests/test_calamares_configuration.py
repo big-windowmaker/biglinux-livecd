@@ -47,7 +47,7 @@ def test_unpack_configuration_propagates_write_failure(monkeypatch) -> None:
 
 def test_ext4_configuration_rejects_read_failure(monkeypatch, tmp_path: Path) -> None:
     source = tmp_path / "partition-template.conf"
-    source.write_text('defaultFileSystemType:  "btrfs"\n', encoding="utf-8")
+    source.write_text('defaultFileSystemType:  "Btrfs"\n', encoding="utf-8")
     output = tmp_path / "partition.conf"
     monkeypatch.setattr(install_service, "PARTITION_CONF_FILE", source)
     monkeypatch.setitem(install_service.CALAMARES_CONFIGS, "partition", output)
@@ -166,6 +166,23 @@ def test_packages_configuration_yaml_and_invalid_name(
     assert not install_service.InstallService._configure_package_settings(owner)
     config.packages_to_install = ["--cascade"]
     assert not install_service.InstallService._configure_package_settings(owner)
+
+
+def test_packages_are_removed_offline(monkeypatch: pytest.MonkeyPatch) -> None:
+    written = {}
+    monkeypatch.setattr(
+        install_service,
+        "write_text_file",
+        lambda content, _path: written.update(yaml.safe_load(content)) or True,
+    )
+    config = install_service.InstallationConfig(packages_to_remove=["old-package"])
+    owner = SimpleNamespace(_current_config=config)
+    assert install_service.InstallService._configure_package_settings(owner)
+    assert written["skip_if_no_internet"] is False
+
+    config.packages_to_install = ["new-package"]
+    assert install_service.InstallService._configure_package_settings(owner)
+    assert written["skip_if_no_internet"] is True
 
 
 def test_pacman_required_by_parses_wrapped_values(monkeypatch) -> None:
@@ -582,8 +599,13 @@ def test_profiles_make_luks_generation_explicit() -> None:
 def test_custom_jobs_have_mapping_configuration_files() -> None:
     profiles = REPOSITORY / "biglinux-livecd/usr/share/biglinux/calamares-profiles"
 
-    for profile in ("bigcommunity", "biglinux", "xivastudio"):
-        for module in ("grubcfg-fix", "btrfs-fix"):
+    for profile in ("bigcommunity", "biglinux", "bigwindowmaker", "xivastudio"):
+        for module in (
+            "grubcfg-fix",
+            "btrfs-fix",
+            "filesystem-names",
+            "mount-check",
+        ):
             configuration_file = profiles / profile / "modules" / f"{module}.conf"
             assert yaml.safe_load(configuration_file.read_text(encoding="utf-8")) == {}
 
