@@ -374,6 +374,8 @@ Page {
             ScrollBar.vertical: ScrollBar { id: scrollBar; policy: ScrollBar.AsNeeded }
 
             activeFocusOnTab: contentHeight > height
+            Accessible.role: Accessible.List
+            Accessible.name: root.tr("Review")
             keyNavigationEnabled: false
             Keys.onUpPressed: scrollBar.decrease()
             Keys.onDownPressed: scrollBar.increase()
