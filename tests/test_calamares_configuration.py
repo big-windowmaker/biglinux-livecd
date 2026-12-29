@@ -270,6 +270,21 @@ def test_steps_are_narrow_when_the_docks_leave_a_narrow_window(
     assert ("max-width: 100px" in style) is narrow
 
 
+def test_the_installation_goes_on_when_the_steps_cannot_be_narrowed(
+    monkeypatch, tmp_path: Path
+) -> None:
+    (tmp_path / "profile.json").write_text('{"id": "edition"}', encoding="utf-8")
+    monkeypatch.setenv("CALAMARES_PROFILE_DIRECTORY", str(tmp_path))
+    monkeypatch.setattr(install_service, "CALAMARES_CONFIG_DIR", tmp_path)
+    for name in ("wait_install", "start_calamares"):
+        monkeypatch.setitem(install_service.TEMP_FILES, name, tmp_path / name)
+    service = install_service.InstallService(SimpleNamespace())
+    for step in ("partition", "unpack", "package"):
+        monkeypatch.setattr(service, f"_configure_{step}_settings", lambda: True)
+
+    assert service.start_installation(window_width=896)
+
+
 def test_profiles_mount_target_virtual_filesystems() -> None:
     profiles = REPOSITORY / "biglinux-livecd/usr/share/biglinux/calamares-profiles"
     mount_files = sorted(profiles.glob("*/modules/mount.conf"))
