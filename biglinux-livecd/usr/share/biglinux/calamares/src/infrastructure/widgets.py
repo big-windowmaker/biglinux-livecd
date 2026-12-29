@@ -16,6 +16,9 @@ from gi.repository import Adw, Gtk
 
 from .accessibility import set_description, set_label
 
+CARD_WIDTH = 240
+CARD_HEIGHT = 320
+
 
 class OptionCard(Gtk.Box):
     """Option card with a typed action button owned by the card."""
@@ -42,7 +45,12 @@ def _create_card_content(
     icon.set_pixel_size(64)
     icon.add_css_class("option-icon")
     content.append(icon)
-    title_label = Gtk.Label(label=title, halign=Gtk.Align.CENTER)
+    title_label = Gtk.Label(
+        label=title,
+        wrap=True,
+        justify=Gtk.Justification.CENTER,
+        halign=Gtk.Align.CENTER,
+    )
     title_label.add_css_class("title-2")
     content.append(title_label)
     descriptions = Gtk.Box(
@@ -75,8 +83,6 @@ def create_option_card(
     button_style: str,
     callback: Callable[[Gtk.Button], None],
     description2: str | None = None,
-    card_width: int = 280,
-    card_height: int = 320,
 ) -> OptionCard:
     """
     Factory function to create a styled option card widget.
@@ -91,18 +97,14 @@ def create_option_card(
         button_style: CSS class for button style (e.g., "suggested-action", "destructive-action")
         callback: Function to call when button is clicked
         description2: Optional secondary description text
-        card_width: Minimum card width in pixels (default: 280)
-        card_height: Minimum card height in pixels (default: 320)
 
     Returns:
         Gtk.Box containing the complete card widget with action_button attribute
     """
     card_box = OptionCard(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-    card_box.set_size_request(card_width, card_height)
-    card_box.set_valign(Gtk.Align.CENTER)
-    card_box.set_halign(Gtk.Align.CENTER)
+    card_box.set_size_request(CARD_WIDTH, CARD_HEIGHT)
 
-    card_bin = Adw.Bin()
+    card_bin = Adw.Bin(vexpand=True)
     card_bin.add_css_class("card")
     card_box.append(card_bin)
 
@@ -127,3 +129,30 @@ def create_option_card(
     set_description(button, f"{button_text} - {title}")
 
     return card_box
+
+
+def create_card_row(cards: list[OptionCard]) -> Gtk.ScrolledWindow:
+    """Cards side by side; on a narrow window they wrap, and the page scrolls."""
+    row = Adw.WrapBox(
+        child_spacing=24,
+        line_spacing=24,
+        line_homogeneous=True,
+        wrap_policy=Adw.WrapPolicy.MINIMUM,
+        justify=Adw.JustifyMode.FILL,
+        valign=Gtk.Align.CENTER,
+        margin_top=24,
+        margin_bottom=24,
+        margin_start=24,
+        margin_end=24,
+    )
+    for card in cards:
+        row.append(card)
+    scrolled = Gtk.ScrolledWindow(
+        hscrollbar_policy=Gtk.PolicyType.NEVER,
+        propagate_natural_height=True,
+        vexpand=True,
+    )
+    scrolled.set_child(
+        Adw.Clamp(maximum_size=1000, tightening_threshold=1000, child=row)
+    )
+    return scrolled

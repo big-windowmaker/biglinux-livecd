@@ -247,6 +247,48 @@ def test_install_only_journey_generates_packages_configuration(
     assert not install_service.TEMP_FILES["wait_install"].exists()
 
 
+@pytest.mark.parametrize(("window_width", "narrow"), [(896, True), (1024, False)])
+def test_steps_are_narrow_when_the_docks_leave_a_narrow_window(
+    monkeypatch, tmp_path: Path, window_width: int, narrow: bool
+) -> None:
+    (tmp_path / "profile.json").write_text('{"id": "edition"}', encoding="utf-8")
+    stylesheet = tmp_path / "branding/edition/stylesheet.qss"
+    stylesheet.parent.mkdir(parents=True)
+    stylesheet.write_text("QLabel {}\n", encoding="utf-8")
+    monkeypatch.setenv("CALAMARES_PROFILE_DIRECTORY", str(tmp_path))
+    monkeypatch.setattr(install_service, "CALAMARES_CONFIG_DIR", tmp_path)
+    for name in ("wait_install", "start_calamares"):
+        monkeypatch.setitem(install_service.TEMP_FILES, name, tmp_path / name)
+    service = install_service.InstallService(SimpleNamespace())
+    for step in ("partition", "unpack", "package"):
+        monkeypatch.setattr(service, f"_configure_{step}_settings", lambda: True)
+
+    mark_ready = service._mark_ready
+    monkeypatch.setattr(service, "_mark_ready", lambda: False)
+    assert not service.start_installation(window_width=896)
+    monkeypatch.setattr(service, "_mark_ready", mark_ready)
+    assert service.start_installation(window_width=window_width)
+
+    style = stylesheet.read_text(encoding="utf-8")
+    assert style.startswith("QLabel {}\n")
+    assert style.count("max-width: 100px") == narrow
+
+
+def test_the_installation_goes_on_when_the_steps_cannot_be_narrowed(
+    monkeypatch, tmp_path: Path
+) -> None:
+    (tmp_path / "profile.json").write_text('{"id": "edition"}', encoding="utf-8")
+    monkeypatch.setenv("CALAMARES_PROFILE_DIRECTORY", str(tmp_path))
+    monkeypatch.setattr(install_service, "CALAMARES_CONFIG_DIR", tmp_path)
+    for name in ("wait_install", "start_calamares"):
+        monkeypatch.setitem(install_service.TEMP_FILES, name, tmp_path / name)
+    service = install_service.InstallService(SimpleNamespace())
+    for step in ("partition", "unpack", "package"):
+        monkeypatch.setattr(service, f"_configure_{step}_settings", lambda: True)
+
+    assert service.start_installation(window_width=896)
+
+
 def test_profiles_mount_target_virtual_filesystems() -> None:
     profiles = REPOSITORY / "biglinux-livecd/usr/share/biglinux/calamares-profiles"
     mount_files = sorted(profiles.glob("*/modules/mount.conf"))

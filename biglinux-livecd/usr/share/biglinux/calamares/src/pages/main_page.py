@@ -14,11 +14,11 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 
-from gi.repository import Adw, GLib, GObject, Gtk
+from gi.repository import GLib, GObject, Gtk
 
 from ..infrastructure.accessibility import announce, set_label
 from ..infrastructure.i18n import _
-from ..infrastructure.widgets import create_option_card
+from ..infrastructure.widgets import create_card_row, create_option_card
 from ..services import InstallService, SystemService
 
 
@@ -30,7 +30,6 @@ class MainPage(Gtk.Box):
     def __init__(self, system_service: SystemService, install_service: InstallService):
         super().__init__(
             orientation=Gtk.Orientation.VERTICAL,
-            spacing=24,
             halign=Gtk.Align.FILL,
             valign=Gtk.Align.FILL,
             hexpand=True,
@@ -42,11 +41,6 @@ class MainPage(Gtk.Box):
         self.install_service = install_service
 
         self.add_css_class("main-page")
-
-        self.set_margin_top(24)
-        self.set_margin_bottom(24)
-        self.set_margin_start(24)
-        self.set_margin_end(24)
 
         self.create_content()
         self.logger.debug("MainPage initialized")
@@ -132,7 +126,7 @@ class MainPage(Gtk.Box):
         """Factory function to create the system info bar."""
         system_info_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         system_info_box.set_margin_top(8)
-        system_info_box.set_margin_bottom(8)
+        system_info_box.set_margin_bottom(24)
         system_info_box.set_margin_start(12)
         system_info_box.set_margin_end(12)
 
@@ -170,6 +164,8 @@ class MainPage(Gtk.Box):
                 '<a href="https://forum.biglinux.com.br">'
                 f"{GLib.markup_escape_text(forum_text)}</a>"
             ),
+            wrap=True,
+            justify=Gtk.Justification.CENTER,
             halign=Gtk.Align.CENTER,
         )
         set_label(forum_label, forum_text)
@@ -181,23 +177,6 @@ class MainPage(Gtk.Box):
 
     def create_content(self):
         """Create the main page content."""
-        main_content_box = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER, vexpand=True
-        )
-        self.append(main_content_box)
-
-        clamp = Adw.Clamp(maximum_size=1000)
-        main_content_box.append(clamp)
-
-        grid_box = Gtk.Box(
-            orientation=Gtk.Orientation.HORIZONTAL,
-            spacing=24,
-            halign=Gtk.Align.CENTER,
-            valign=Gtk.Align.CENTER,
-            homogeneous=True,
-        )
-        clamp.set_child(grid_box)
-
         maintenance_card = self._create_option_card(
             icon_name="applications-utilities",
             title=_("Maintenance"),
@@ -208,7 +187,6 @@ class MainPage(Gtk.Box):
             button_style="secondary",
             callback=self.on_maintenance_clicked,
         )
-        grid_box.append(maintenance_card)
 
         self.installation_card = self._create_option_card(
             icon_name="system-software-install",
@@ -219,7 +197,6 @@ class MainPage(Gtk.Box):
             button_style="suggested-action",
             callback=self.on_installation_clicked,
         )
-        grid_box.append(self.installation_card)
 
         minimal_card = self._create_option_card(
             icon_name="preferences-system",
@@ -231,7 +208,10 @@ class MainPage(Gtk.Box):
             button_style="secondary",
             callback=self.on_minimal_clicked,
         )
-        grid_box.append(minimal_card)
+
+        self.append(
+            create_card_row([maintenance_card, self.installation_card, minimal_card])
+        )
 
         system_info_container = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.END, vexpand=False
@@ -262,7 +242,11 @@ class MainPage(Gtk.Box):
             button.set_label(_("Configuring..."))
 
             # Configure standard installation
-            if self.install_service.start_installation("btrfs", packages_to_remove=[]):
+            if self.install_service.start_installation(
+                "btrfs",
+                packages_to_remove=[],
+                window_width=self.get_width(),
+            ):
                 self.logger.info("Installation configured successfully")
                 self.emit("navigate", "tips", None)
             else:
