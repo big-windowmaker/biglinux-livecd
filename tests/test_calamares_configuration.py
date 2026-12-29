@@ -263,11 +263,15 @@ def test_steps_are_narrow_when_the_docks_leave_a_narrow_window(
     for step in ("partition", "unpack", "package"):
         monkeypatch.setattr(service, f"_configure_{step}_settings", lambda: True)
 
+    mark_ready = service._mark_ready
+    monkeypatch.setattr(service, "_mark_ready", lambda: False)
+    assert not service.start_installation(window_width=896)
+    monkeypatch.setattr(service, "_mark_ready", mark_ready)
     assert service.start_installation(window_width=window_width)
 
     style = stylesheet.read_text(encoding="utf-8")
     assert style.startswith("QLabel {}\n")
-    assert ("max-width: 100px" in style) is narrow
+    assert style.count("max-width: 100px") == narrow
 
 
 def test_the_installation_goes_on_when_the_steps_cannot_be_narrowed(

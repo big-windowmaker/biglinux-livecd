@@ -101,13 +101,18 @@ class InstallService:
     def _configure_steps_width(self) -> bool:
         # Calamares narrows its steps from the size of the screen, which on
         # Wayland includes the docks. This window already has the free width.
-        if self._current_config.window_width < NARROW_WINDOW:
-            branding = CALAMARES_CONFIG_DIR / "branding" / load_profile()["id"]
-            try:
-                with (branding / "stylesheet.qss").open("a", encoding="utf-8") as style:
-                    style.write(NARROW_STEPS_STYLE)
-            except OSError as error:
-                self.logger.warning("Calamares keeps its wide steps: %s", error)
+        branding = CALAMARES_CONFIG_DIR / "branding" / load_profile()["id"]
+        stylesheet = branding / "stylesheet.qss"
+        try:
+            current = stylesheet.read_text(encoding="utf-8")
+            # An earlier attempt may have failed after narrowing them.
+            style = current.replace(NARROW_STEPS_STYLE, "")
+            if self._current_config.window_width < NARROW_WINDOW:
+                style += NARROW_STEPS_STYLE
+            if style != current:
+                stylesheet.write_text(style, encoding="utf-8")
+        except OSError as error:
+            self.logger.warning("Calamares keeps the width of its steps: %s", error)
         return True
 
     def _configure_partition_settings(self) -> bool:
