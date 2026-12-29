@@ -10,9 +10,9 @@ import "i18n.js" as I18n
 Rectangle {
     id: root
 
-    // The style sheet lets this width go from 190 to 100 pixels: between the
-    // docks of a small screen the fixed size map of the location page takes
-    // the rest. In a narrow column each step has its name under the marker.
+    // Calamares fixes the sidebar width: 190 pixels, or 100 in a window
+    // narrower than 1024, where the fixed size map of the location page takes
+    // the rest. At 100 each step has its name under the marker.
     implicitWidth: 190
     Layout.preferredWidth: 190
     Layout.minimumWidth: 190

@@ -13,13 +13,6 @@
     background-color: palette(window);
 }
 
-/* Calamares fixes the steps at 190 or 100 pixels from the size of the screen, which on
-   Wayland includes the docks. As a range, the steps yield to the page. */
-QQuickWidget[source$="calamares-sidebar.qml"] {
-    min-width: 100px;
-    max-width: 190px;
-}
-
 #mainApp QWidget,
 #mainApp QLabel {
     color: palette(window-text);

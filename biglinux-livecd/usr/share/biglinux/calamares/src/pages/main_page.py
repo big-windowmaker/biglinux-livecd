@@ -242,7 +242,11 @@ class MainPage(Gtk.Box):
             button.set_label(_("Configuring..."))
 
             # Configure standard installation
-            if self.install_service.start_installation("btrfs", packages_to_remove=[]):
+            if self.install_service.start_installation(
+                "btrfs",
+                packages_to_remove=[],
+                window_width=self.get_width(),
+            ):
                 self.logger.info("Installation configured successfully")
                 self.emit("navigate", "tips", None)
             else:

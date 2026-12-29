@@ -19,7 +19,16 @@ from ..infrastructure import (
     read_text_file,
     write_text_file,
 )
+from ..profile import load_profile
 from .system_service import SystemService
+
+NARROW_WINDOW = 1024
+NARROW_STEPS_STYLE = """
+QQuickWidget[source$="calamares-sidebar.qml"] {
+    min-width: 100px;
+    max-width: 100px;
+}
+"""
 
 
 @dataclass
@@ -30,6 +39,7 @@ class InstallationConfig:
     packages_to_remove: list[str] = field(default_factory=list)
     packages_to_install: list[str] = field(default_factory=list)
     sfs_folder: str = ""
+    window_width: int = NARROW_WINDOW
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -37,6 +47,7 @@ class InstallationConfig:
             "packages_to_remove": self.packages_to_remove,
             "packages_to_install": self.packages_to_install,
             "sfs_folder": self.sfs_folder,
+            "window_width": self.window_width,
         }
 
 
@@ -75,6 +86,7 @@ class InstallService:
                 self._configure_partition_settings()
                 and self._configure_unpack_settings()
                 and self._configure_package_settings()
+                and self._configure_steps_width()
                 and self._mark_ready()
             )
         except OSError as error:
@@ -84,6 +96,15 @@ class InstallService:
     def _mark_ready(self) -> bool:
         TEMP_FILES["start_calamares"].touch()
         self.logger.info("Installation configuration completed")
+        return True
+
+    def _configure_steps_width(self) -> bool:
+        # Calamares narrows its steps from the size of the screen, which on
+        # Wayland includes the docks. This window already has the free width.
+        if self._current_config.window_width < NARROW_WINDOW:
+            branding = CALAMARES_CONFIG_DIR / "branding" / load_profile()["id"]
+            with (branding / "stylesheet.qss").open("a", encoding="utf-8") as style:
+                style.write(NARROW_STEPS_STYLE)
         return True
 
     def _configure_partition_settings(self) -> bool:
@@ -171,10 +192,13 @@ pacman:
         self,
         filesystem_type: str = "btrfs",
         packages_to_remove: list[str] | None = None,
+        *,
+        window_width: int,
     ) -> bool:
         config = InstallationConfig(
             filesystem_type=filesystem_type,
             packages_to_remove=packages_to_remove or [],
+            window_width=window_width,
         )
         return self.configure_installation(config)
 

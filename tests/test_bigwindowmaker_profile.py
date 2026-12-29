@@ -167,13 +167,6 @@ def _style_rule(selector: str) -> dict[str, str]:
     return dict(re.findall(r"([\w-]+): ([^;]+);", body.group(1)))
 
 
-def test_installer_steps_yield_to_the_page() -> None:
-    # The map of the location page is 780 pixels wide and the window 896
-    # between the docks of a 1024 pixel screen.
-    steps = _style_rule('QQuickWidget[source$="calamares-sidebar.qml"]')
-    assert steps == {"min-width": "100px", "max-width": "190px"}
-
-
 def test_passphrase_fields_are_whole() -> None:
     row = _style_rule("EncryptWidget")
     field = _style_rule("EncryptWidget QLineEdit")

@@ -223,7 +223,9 @@ class MinimalPage(Gtk.Box):
 
         try:
             success = self.install_service.start_installation(
-                filesystem_type="btrfs", packages_to_remove=packages_to_remove
+                filesystem_type="btrfs",
+                packages_to_remove=packages_to_remove,
+                window_width=self.get_width(),
             )
             if success:
                 self.logger.info("Minimal installation configured successfully")
