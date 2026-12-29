@@ -251,7 +251,7 @@ are kept in step by hand.
 
 | Module | Purpose |
 |---|---|
-| `btrfs-fix` | Applies the Btrfs layout and mount options the installed system expects |
+| `btrfs-fix` | Leaves the files GRUB reads uncompressed on Btrfs, so the menu opens faster; a kernel without that support only gets a warning |
 | `grubcfg-fix` | Adjusts the generated GRUB configuration |
 | `wdm-autologin` | Hands the automatic login chosen on the account page to wdm (Big WindowMaker) |
 | `luks-pbkdf` | Lowers the Argon2id cost of the volume GRUB unlocks, so the passphrase prompt answers quickly |
