@@ -348,7 +348,6 @@ Page {
             line: root.warnLine
 
             Label {
-                objectName: "automaticLoginWarning"
                 anchors.fill: parent
                 text: root.tr("Automatic login is on: anyone with physical access to this computer can enter the account without the password.")
                 wrapMode: Text.WordWrap
@@ -373,7 +372,7 @@ Page {
             boundsBehavior: Flickable.StopAtBounds
             ScrollBar.vertical: ScrollBar { id: scrollBar; policy: ScrollBar.AsNeeded }
 
-            activeFocusOnTab: contentHeight > height
+            activeFocusOnTab: true
             Accessible.role: Accessible.List
             Accessible.name: root.tr("Review")
             keyNavigationEnabled: false

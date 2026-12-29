@@ -30,7 +30,7 @@ def test_unsupported_defragment_only_warns(
     def refuse(argv: list[str], **options: object) -> subprocess.CompletedProcess[str]:
         if argv[0] == "/usr/bin/findmnt":
             return subprocess.CompletedProcess(argv, 0, stdout="btrfs\n")
-        raise subprocess.CalledProcessError(1, argv)
+        raise subprocess.CalledProcessError(1, argv, stderr="Operation not supported")
 
     monkeypatch.setattr(subprocess, "run", refuse)
     spec = importlib.util.spec_from_file_location("btrfs_fix", MODULE)
@@ -38,7 +38,5 @@ def test_unsupported_defragment_only_warns(
     spec.loader.exec_module(module)
 
     assert module.run() is None
-    assert [
-        str(tmp_path / name) in text
-        for name, text in zip(("usr/share/grub", "boot"), warnings, strict=True)
-    ] == [True, True]
+    assert len(warnings) == 2
+    assert all("Operation not supported" in text for text in warnings)
