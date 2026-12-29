@@ -248,9 +248,20 @@ Page {
 
                         CheckBox {
                             text: root.tr("Log in automatically")
+                            Accessible.description: checked
+                                ? root.tr("Automatic login is on: anyone with physical access to this computer can enter the account without the password.")
+                                : ""
                             checked: config.doAutoLogin
                             onToggled: config.setAutoLogin(checked)
                         }
+                    }
+
+                    Label {
+                        Layout.fillWidth: true
+                        visible: config.doAutoLogin
+                        text: root.tr("Automatic login is on: anyone with physical access to this computer can enter the account without the password.")
+                        color: root.secondaryText
+                        wrapMode: Text.WordWrap
                     }
 
                     CheckBox {

@@ -71,6 +71,13 @@ Page {
         return String(region) + "/" + String(zone)
     }
 
+    // The users module leaves this key unset while the box is unchecked.
+    function automaticLogin() {
+        return Global.value("autoLoginUser")
+            ? root.tr("Automatic login is on: anyone with physical access to this computer can enter the account without the password.")
+            : root.tr("Automatic login is off: the password is asked when the computer starts.")
+    }
+
     function cleanSummary(index, message) {
         var lines = messageLines(message)
 
@@ -88,6 +95,8 @@ Page {
             // useful choice for the installation review.
             return lines.slice(1).join("<br/>")
         }
+
+        if (index === 3) return lines.concat(automaticLogin()).join("<br/>")
 
         return String(message)
     }

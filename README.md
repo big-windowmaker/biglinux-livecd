@@ -94,7 +94,7 @@ Calamares com o perfil.
 | Etapa | Módulos do `settings.conf` |
 |---|---|
 | Páginas | `welcomeq` → `locale` → `keyboard` → `partition` → `usersq` → `summaryq` |
-| Instalação | `partition`, `luks-pbkdf`, `filesystem-names`, `mount`, `mount-check`, `unpackfs`, `networkcfg`, `machineid`, `fstab`, `locale`, `keyboard`, `packages`, `localecfg`, LUKS, `initcpiocfg`, `initcpio`, `usersq`, `displaymanager`, `shellprocess@drivers` (`big-driver-manager-cli gpu install`, no lugar do `mhwdcfg`), `hwclock`, `services`, `grubcfg`, `bootloader`, `grubcfg-fix`, `postcfg`, `btrfs-fix`, `umount` |
+| Instalação | `partition`, `luks-pbkdf`, `filesystem-names`, `mount`, `mount-check`, `unpackfs`, `networkcfg`, `machineid`, `fstab`, `locale`, `keyboard`, `packages`, `localecfg`, LUKS, `initcpiocfg`, `initcpio`, `usersq`, `wdm-autologin` (login automático do wdm, no lugar do `displaymanager`), `shellprocess@drivers` (`big-driver-manager-cli gpu install`, no lugar do `mhwdcfg`), `hwclock`, `services`, `grubcfg`, `bootloader`, `grubcfg-fix`, `postcfg`, `btrfs-fix`, `umount` |
 | Fim | `finishedq` |
 
 | Branding (`branding.desc`) | |
@@ -253,6 +253,7 @@ are kept in step by hand.
 |---|---|
 | `btrfs-fix` | Applies the Btrfs layout and mount options the installed system expects |
 | `grubcfg-fix` | Adjusts the generated GRUB configuration |
+| `wdm-autologin` | Hands the automatic login chosen on the account page to wdm (Big WindowMaker) |
 | `luks-pbkdf` | Lowers the Argon2id cost of the volume GRUB unlocks, so the passphrase prompt answers quickly |
 | `filesystem-names` | Turns the filesystem names kpmcore displays into the ones the later jobs compare with |
 | `mount-check` | Stops the installation when a chosen partition was not mounted |

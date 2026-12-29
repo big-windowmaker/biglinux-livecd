@@ -6,6 +6,8 @@ var byLanguage = {
     "be": {
         "Account preview": "Папярэдні прагляд уліковага запісу",
         "A required condition is not satisfied. Review the items below before continuing.": "Неабходная ўмова не выканана. Праглядзіце пункты ніжэй, перш чым працягнуць.",
+        "Automatic login is off: the password is asked when the computer starts.": "Аўтаматычны ўваход выключаны: пароль запытваецца пры запуску камп'ютара.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Аўтаматычны ўваход уключаны: любы, хто мае фізічны доступ да гэтага камп'ютара, можа ўвайсці ва ўліковы запіс без пароля.",
         "BigLinux has been installed on your computer.": "BigLinux усталяваны на ваш камп'ютар.",
         "BigLinux logo surrounded by slowly moving rings": "Лагатып BigLinux у атачэнні павольна рухомых кольцаў",
         "Choose the language": "Выберыце мову",
@@ -51,6 +53,8 @@ var byLanguage = {
     "bg": {
         "Account preview": "Преглед на регистрацията",
         "A required condition is not satisfied. Review the items below before continuing.": "Необходимо условие не е изпълнено. Прегледайте елементите по-долу, преди да продължите.",
+        "Automatic login is off: the password is asked when the computer starts.": "Автоматичното влизане е изключено: паролата се иска при стартиране на компютъра.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Автоматичното влизане е включено: всеки с физически достъп до този компютър може да влезе в регистрацията без паролата.",
         "BigLinux has been installed on your computer.": "BigLinux е инсталиран на вашия компютър.",
         "BigLinux logo surrounded by slowly moving rings": "Логото на BigLinux, заобиколено от бавно движещи се пръстени",
         "Choose the language": "Изберете езика",
@@ -96,6 +100,8 @@ var byLanguage = {
     "cs": {
         "Account preview": "Náhled účtu",
         "A required condition is not satisfied. Review the items below before continuing.": "Požadovaná podmínka není splněna. Před pokračováním zkontrolujte položky níže.",
+        "Automatic login is off: the password is asked when the computer starts.": "Automatické přihlášení je vypnuté: počítač se při spuštění zeptá na heslo.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Automatické přihlášení je zapnuté: kdokoli s fyzickým přístupem k tomuto počítači může vstoupit do účtu bez hesla.",
         "BigLinux has been installed on your computer.": "BigLinux byl nainstalován do vašeho počítače.",
         "BigLinux logo surrounded by slowly moving rings": "Logo BigLinux obklopené pomalu se pohybujícími prstenci",
         "Choose the language": "Vyberte jazyk",
@@ -141,6 +147,8 @@ var byLanguage = {
     "da": {
         "Account preview": "Forhåndsvisning af kontoen",
         "A required condition is not satisfied. Review the items below before continuing.": "En påkrævet betingelse er ikke opfyldt. Gennemgå punkterne nedenfor, før du fortsætter.",
+        "Automatic login is off: the password is asked when the computer starts.": "Automatisk login er slået fra: computeren beder om adgangskoden, når den starter.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Automatisk login er slået til: alle med fysisk adgang til denne computer kan komme ind på kontoen uden adgangskoden.",
         "BigLinux has been installed on your computer.": "BigLinux er installeret på din computer.",
         "BigLinux logo surrounded by slowly moving rings": "BigLinux-logo omgivet af langsomt bevægende ringe",
         "Choose the language": "Vælg sproget",
@@ -186,6 +194,8 @@ var byLanguage = {
     "de": {
         "Account preview": "Kontovorschau",
         "A required condition is not satisfied. Review the items below before continuing.": "Eine erforderliche Bedingung ist nicht erfüllt. Prüfen Sie die Punkte unten, bevor Sie fortfahren.",
+        "Automatic login is off: the password is asked when the computer starts.": "Die automatische Anmeldung ist ausgeschaltet: Beim Start des Computers wird nach dem Passwort gefragt.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Die automatische Anmeldung ist eingeschaltet: Jeder mit physischem Zugang zu diesem Computer kann das Konto ohne Passwort öffnen.",
         "BigLinux has been installed on your computer.": "BigLinux wurde auf Ihrem Computer installiert.",
         "BigLinux logo surrounded by slowly moving rings": "BigLinux-Logo, umgeben von langsam kreisenden Ringen",
         "Choose the language": "Sprache wählen",
@@ -231,6 +241,8 @@ var byLanguage = {
     "el": {
         "Account preview": "Προεπισκόπηση λογαριασμού",
         "A required condition is not satisfied. Review the items below before continuing.": "Μια απαιτούμενη προϋπόθεση δεν πληρούται. Ελέγξτε τα παρακάτω στοιχεία πριν συνεχίσετε.",
+        "Automatic login is off: the password is asked when the computer starts.": "Η αυτόματη σύνδεση είναι ανενεργή: ο κωδικός πρόσβασης ζητείται κατά την εκκίνηση του υπολογιστή.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Η αυτόματη σύνδεση είναι ενεργή: οποιοσδήποτε έχει φυσική πρόσβαση σε αυτόν τον υπολογιστή μπορεί να μπει στον λογαριασμό χωρίς τον κωδικό πρόσβασης.",
         "BigLinux has been installed on your computer.": "Το BigLinux εγκαταστάθηκε στον υπολογιστή σας.",
         "BigLinux logo surrounded by slowly moving rings": "Λογότυπο BigLinux περιτριγυρισμένο από δακτυλίους που κινούνται αργά",
         "Choose the language": "Επιλέξτε τη γλώσσα",
@@ -276,6 +288,8 @@ var byLanguage = {
     "es": {
         "Account preview": "Vista previa de la cuenta",
         "A required condition is not satisfied. Review the items below before continuing.": "No se cumple una condición necesaria. Revise los elementos siguientes antes de continuar.",
+        "Automatic login is off: the password is asked when the computer starts.": "El inicio de sesión automático está desactivado: la contraseña se pide al encender el equipo.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "El inicio de sesión automático está activado: cualquier persona con acceso físico a este equipo puede entrar en la cuenta sin la contraseña.",
         "BigLinux has been installed on your computer.": "BigLinux se ha instalado en su equipo.",
         "BigLinux logo surrounded by slowly moving rings": "Logotipo de BigLinux rodeado de anillos en movimiento lento",
         "Choose the language": "Elija el idioma",
@@ -321,6 +335,8 @@ var byLanguage = {
     "et": {
         "Account preview": "Konto eelvaade",
         "A required condition is not satisfied. Review the items below before continuing.": "Nõutav tingimus pole täidetud. Vaata allolevad punktid üle, enne kui jätkad.",
+        "Automatic login is off: the password is asked when the computer starts.": "Automaatne sisselogimine on väljas: arvuti küsib käivitumisel parooli.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Automaatne sisselogimine on sees: igaüks, kellel on sellele arvutile füüsiline ligipääs, pääseb kontole ilma paroolita.",
         "BigLinux has been installed on your computer.": "BigLinux on sinu arvutisse paigaldatud.",
         "BigLinux logo surrounded by slowly moving rings": "BigLinuxi logo aeglaselt liikuvate rõngaste ümbritsetuna",
         "Choose the language": "Vali keel",
@@ -366,6 +382,8 @@ var byLanguage = {
     "fi": {
         "Account preview": "Tilin esikatselu",
         "A required condition is not satisfied. Review the items below before continuing.": "Vaadittu ehto ei täyty. Käy alla olevat kohdat läpi ennen jatkamista.",
+        "Automatic login is off: the password is asked when the computer starts.": "Automaattinen kirjautuminen ei ole käytössä: salasana kysytään, kun tietokone käynnistyy.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Automaattinen kirjautuminen on käytössä: kuka tahansa, jolla on fyysinen pääsy tähän tietokoneeseen, voi avata tilin ilman salasanaa.",
         "BigLinux has been installed on your computer.": "BigLinux on asennettu tietokoneellesi.",
         "BigLinux logo surrounded by slowly moving rings": "BigLinuxin logo hitaasti liikkuvien renkaiden ympäröimänä",
         "Choose the language": "Valitse kieli",
@@ -411,6 +429,8 @@ var byLanguage = {
     "fr": {
         "Account preview": "Aperçu du compte",
         "A required condition is not satisfied. Review the items below before continuing.": "Une condition requise n'est pas remplie. Vérifiez les éléments ci-dessous avant de continuer.",
+        "Automatic login is off: the password is asked when the computer starts.": "La connexion automatique est désactivée : le mot de passe est demandé au démarrage de l'ordinateur.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "La connexion automatique est activée : toute personne ayant un accès physique à cet ordinateur peut accéder au compte sans le mot de passe.",
         "BigLinux has been installed on your computer.": "BigLinux a été installé sur votre ordinateur.",
         "BigLinux logo surrounded by slowly moving rings": "Logo BigLinux entouré d'anneaux en mouvement lent",
         "Choose the language": "Choisissez la langue",
@@ -456,6 +476,8 @@ var byLanguage = {
     "he": {
         "Account preview": "תצוגה מקדימה של החשבון",
         "A required condition is not satisfied. Review the items below before continuing.": "תנאי נדרש אינו מתקיים. בדוק את הפריטים שלהלן לפני שתמשיך.",
+        "Automatic login is off: the password is asked when the computer starts.": "ההתחברות האוטומטית כבויה: המחשב מבקש את הסיסמה בעת ההפעלה.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "ההתחברות האוטומטית פעילה: כל מי שיש לו גישה פיזית למחשב הזה יכול להיכנס לחשבון בלי הסיסמה.",
         "BigLinux has been installed on your computer.": "BigLinux הותקן במחשב שלך.",
         "BigLinux logo surrounded by slowly moving rings": "הלוגו של BigLinux מוקף בטבעות שנעות לאט",
         "Choose the language": "בחר את השפה",
@@ -501,6 +523,8 @@ var byLanguage = {
     "hr": {
         "Account preview": "Pregled računa",
         "A required condition is not satisfied. Review the items below before continuing.": "Potreban uvjet nije ispunjen. Pregledajte stavke u nastavku prije nego što nastavite.",
+        "Automatic login is off: the password is asked when the computer starts.": "Automatska prijava je isključena: lozinka se traži pri pokretanju računala.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Automatska prijava je uključena: svatko s fizičkim pristupom ovom računalu može ući u račun bez lozinke.",
         "BigLinux has been installed on your computer.": "BigLinux je instaliran na vaše računalo.",
         "BigLinux logo surrounded by slowly moving rings": "Logotip BigLinux okružen prstenovima koji se polako kreću",
         "Choose the language": "Odaberite jezik",
@@ -546,6 +570,8 @@ var byLanguage = {
     "hu": {
         "Account preview": "A fiók előnézete",
         "A required condition is not satisfied. Review the items below before continuing.": "Egy szükséges feltétel nem teljesül. Tekintse át az alábbi tételeket a folytatás előtt.",
+        "Automatic login is off: the password is asked when the computer starts.": "Az automatikus bejelentkezés ki van kapcsolva: a számítógép indításkor kéri a jelszót.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Az automatikus bejelentkezés be van kapcsolva: bárki, aki fizikailag hozzáfér ehhez a számítógéphez, jelszó nélkül beléphet a fiókba.",
         "BigLinux has been installed on your computer.": "A BigLinux telepítve lett a számítógépére.",
         "BigLinux logo surrounded by slowly moving rings": "A BigLinux logója lassan mozgó gyűrűkkel körülvéve",
         "Choose the language": "Válassza ki a nyelvet",
@@ -591,6 +617,8 @@ var byLanguage = {
     "is": {
         "Account preview": "Forskoðun reikningsins",
         "A required condition is not satisfied. Review the items below before continuing.": "Nauðsynlegt skilyrði er ekki uppfyllt. Farðu yfir atriðin hér að neðan áður en þú heldur áfram.",
+        "Automatic login is off: the password is asked when the computer starts.": "Sjálfvirk innskráning er óvirk: beðið er um lykilorðið þegar tölvan ræsist.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Sjálfvirk innskráning er virk: hver sem kemst að þessari tölvu getur opnað reikninginn án lykilorðsins.",
         "BigLinux has been installed on your computer.": "BigLinux hefur verið sett upp á tölvunni þinni.",
         "BigLinux logo surrounded by slowly moving rings": "BigLinux-merki umkringt hringjum á hægri hreyfingu",
         "Choose the language": "Veldu tungumálið",
@@ -636,6 +664,8 @@ var byLanguage = {
     "it": {
         "Account preview": "Anteprima dell'account",
         "A required condition is not satisfied. Review the items below before continuing.": "Una condizione necessaria non è soddisfatta. Controlla gli elementi qui sotto prima di continuare.",
+        "Automatic login is off: the password is asked when the computer starts.": "L'accesso automatico è disattivato: la password viene chiesta all'avvio del computer.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "L'accesso automatico è attivo: chiunque abbia accesso fisico a questo computer può entrare nell'account senza la password.",
         "BigLinux has been installed on your computer.": "BigLinux è stato installato sul tuo computer.",
         "BigLinux logo surrounded by slowly moving rings": "Logo BigLinux circondato da anelli in lento movimento",
         "Choose the language": "Scegli la lingua",
@@ -681,6 +711,8 @@ var byLanguage = {
     "ja": {
         "Account preview": "アカウントのプレビュー",
         "A required condition is not satisfied. Review the items below before continuing.": "必要な条件が満たされていません。続行する前に以下の項目を確認してください。",
+        "Automatic login is off: the password is asked when the computer starts.": "自動ログインはオフです。コンピューターの起動時にパスワードを求められます。",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "自動ログインはオンです。このコンピューターを直接操作できる人は誰でも、パスワードなしでアカウントに入れます。",
         "BigLinux has been installed on your computer.": "BigLinux がコンピューターにインストールされました。",
         "BigLinux logo surrounded by slowly moving rings": "ゆっくり動くリングに囲まれた BigLinux のロゴ",
         "Choose the language": "言語を選択",
@@ -726,6 +758,8 @@ var byLanguage = {
     "ko": {
         "Account preview": "계정 미리 보기",
         "A required condition is not satisfied. Review the items below before continuing.": "필요한 조건이 충족되지 않았습니다. 계속하기 전에 아래 항목을 확인하십시오.",
+        "Automatic login is off: the password is asked when the computer starts.": "자동 로그인이 꺼져 있습니다. 컴퓨터를 시작할 때 암호를 묻습니다.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "자동 로그인이 켜져 있습니다. 이 컴퓨터를 직접 사용할 수 있는 사람은 누구나 암호 없이 계정에 들어갈 수 있습니다.",
         "BigLinux has been installed on your computer.": "BigLinux가 컴퓨터에 설치되었습니다.",
         "BigLinux logo surrounded by slowly moving rings": "천천히 움직이는 고리로 둘러싸인 BigLinux 로고",
         "Choose the language": "언어 선택",
@@ -771,6 +805,8 @@ var byLanguage = {
     "nl": {
         "Account preview": "Voorbeeld van het account",
         "A required condition is not satisfied. Review the items below before continuing.": "Aan een vereiste voorwaarde is niet voldaan. Controleer de punten hieronder voordat u doorgaat.",
+        "Automatic login is off: the password is asked when the computer starts.": "Automatisch aanmelden staat uit: bij het starten van de computer wordt om het wachtwoord gevraagd.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Automatisch aanmelden staat aan: iedereen met fysieke toegang tot deze computer kan zonder het wachtwoord bij het account.",
         "BigLinux has been installed on your computer.": "BigLinux is op uw computer geïnstalleerd.",
         "BigLinux logo surrounded by slowly moving rings": "BigLinux-logo omringd door langzaam bewegende ringen",
         "Choose the language": "Kies de taal",
@@ -816,6 +852,8 @@ var byLanguage = {
     "no": {
         "Account preview": "Forhåndsvisning av kontoen",
         "A required condition is not satisfied. Review the items below before continuing.": "Et nødvendig vilkår er ikke oppfylt. Se gjennom punktene nedenfor før du fortsetter.",
+        "Automatic login is off: the password is asked when the computer starts.": "Automatisk innlogging er av: datamaskinen spør etter passordet når den starter.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Automatisk innlogging er på: alle med fysisk tilgang til denne datamaskinen kan komme inn på kontoen uten passordet.",
         "BigLinux has been installed on your computer.": "BigLinux er installert på datamaskinen din.",
         "BigLinux logo surrounded by slowly moving rings": "BigLinux-logo omgitt av sakte bevegende ringer",
         "Choose the language": "Velg språket",
@@ -861,6 +899,8 @@ var byLanguage = {
     "pl": {
         "Account preview": "Podgląd konta",
         "A required condition is not satisfied. Review the items below before continuing.": "Wymagany warunek nie jest spełniony. Przejrzyj poniższe pozycje przed kontynuowaniem.",
+        "Automatic login is off: the password is asked when the computer starts.": "Automatyczne logowanie jest wyłączone: komputer pyta o hasło przy uruchomieniu.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Automatyczne logowanie jest włączone: każdy, kto ma fizyczny dostęp do tego komputera, może wejść na konto bez hasła.",
         "BigLinux has been installed on your computer.": "BigLinux został zainstalowany na Twoim komputerze.",
         "BigLinux logo surrounded by slowly moving rings": "Logo BigLinux otoczone wolno poruszającymi się pierścieniami",
         "Choose the language": "Wybierz język",
@@ -906,6 +946,8 @@ var byLanguage = {
     "pt": {
         "Account preview": "Prévia da conta",
         "A required condition is not satisfied. Review the items below before continuing.": "Uma condição obrigatória não foi atendida. Revise os itens abaixo antes de continuar.",
+        "Automatic login is off: the password is asked when the computer starts.": "A entrada automática está desativada: a senha é pedida quando o computador inicia.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "A entrada automática está ativada: qualquer pessoa com acesso físico a este computador pode entrar na conta sem a senha.",
         "BigLinux has been installed on your computer.": "O BigLinux foi instalado no seu computador.",
         "BigLinux logo surrounded by slowly moving rings": "Logo do BigLinux cercado por anéis em movimento lento",
         "Choose the language": "Escolha o idioma",
@@ -951,6 +993,8 @@ var byLanguage = {
     "ro": {
         "Account preview": "Previzualizarea contului",
         "A required condition is not satisfied. Review the items below before continuing.": "O condiție necesară nu este îndeplinită. Verificați elementele de mai jos înainte de a continua.",
+        "Automatic login is off: the password is asked when the computer starts.": "Autentificarea automată este dezactivată: parola este cerută la pornirea computerului.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Autentificarea automată este activată: oricine are acces fizic la acest computer poate intra în cont fără parolă.",
         "BigLinux has been installed on your computer.": "BigLinux a fost instalat pe computerul dumneavoastră.",
         "BigLinux logo surrounded by slowly moving rings": "Sigla BigLinux înconjurată de inele în mișcare lentă",
         "Choose the language": "Alegeți limba",
@@ -996,6 +1040,8 @@ var byLanguage = {
     "ru": {
         "Account preview": "Предпросмотр учётной записи",
         "A required condition is not satisfied. Review the items below before continuing.": "Необходимое условие не выполнено. Проверьте пункты ниже, прежде чем продолжить.",
+        "Automatic login is off: the password is asked when the computer starts.": "Автоматический вход выключен: пароль запрашивается при запуске компьютера.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Автоматический вход включён: любой, у кого есть физический доступ к этому компьютеру, может войти в учётную запись без пароля.",
         "BigLinux has been installed on your computer.": "BigLinux установлен на ваш компьютер.",
         "BigLinux logo surrounded by slowly moving rings": "Логотип BigLinux в окружении медленно движущихся колец",
         "Choose the language": "Выберите язык",
@@ -1041,6 +1087,8 @@ var byLanguage = {
     "sk": {
         "Account preview": "Náhľad účtu",
         "A required condition is not satisfied. Review the items below before continuing.": "Požadovaná podmienka nie je splnená. Pred pokračovaním skontrolujte položky nižšie.",
+        "Automatic login is off: the password is asked when the computer starts.": "Automatické prihlásenie je vypnuté: počítač si pri spustení vypýta heslo.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Automatické prihlásenie je zapnuté: ktokoľvek s fyzickým prístupom k tomuto počítaču môže vstúpiť do účtu bez hesla.",
         "BigLinux has been installed on your computer.": "BigLinux bol nainštalovaný do vášho počítača.",
         "BigLinux logo surrounded by slowly moving rings": "Logo BigLinux obklopené pomaly sa pohybujúcimi prstencami",
         "Choose the language": "Vyberte jazyk",
@@ -1086,6 +1134,8 @@ var byLanguage = {
     "sv": {
         "Account preview": "Förhandsgranskning av kontot",
         "A required condition is not satisfied. Review the items below before continuing.": "Ett nödvändigt villkor är inte uppfyllt. Gå igenom punkterna nedan innan du fortsätter.",
+        "Automatic login is off: the password is asked when the computer starts.": "Automatisk inloggning är av: datorn frågar efter lösenordet när den startar.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Automatisk inloggning är på: alla med fysisk tillgång till den här datorn kan komma in på kontot utan lösenordet.",
         "BigLinux has been installed on your computer.": "BigLinux har installerats på din dator.",
         "BigLinux logo surrounded by slowly moving rings": "BigLinux-logotyp omgiven av långsamt roterande ringar",
         "Choose the language": "Välj språket",
@@ -1131,6 +1181,8 @@ var byLanguage = {
     "tr": {
         "Account preview": "Hesap önizlemesi",
         "A required condition is not satisfied. Review the items below before continuing.": "Gerekli bir koşul sağlanmıyor. Devam etmeden önce aşağıdaki maddeleri gözden geçirin.",
+        "Automatic login is off: the password is asked when the computer starts.": "Otomatik oturum açma devre dışı: bilgisayar başlatılırken parola sorulur.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Otomatik oturum açma etkin: bu bilgisayara fiziksel erişimi olan herkes hesaba parola olmadan girebilir.",
         "BigLinux has been installed on your computer.": "BigLinux bilgisayarınıza kuruldu.",
         "BigLinux logo surrounded by slowly moving rings": "Yavaşça hareket eden halkalarla çevrili BigLinux logosu",
         "Choose the language": "Dili seçin",
@@ -1176,6 +1228,8 @@ var byLanguage = {
     "uk": {
         "Account preview": "Попередній перегляд облікового запису",
         "A required condition is not satisfied. Review the items below before continuing.": "Необхідну умову не виконано. Перегляньте пункти нижче, перш ніж продовжити.",
+        "Automatic login is off: the password is asked when the computer starts.": "Автоматичний вхід вимкнено: пароль запитується під час запуску комп'ютера.",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "Автоматичний вхід увімкнено: будь-хто з фізичним доступом до цього комп'ютера може увійти в обліковий запис без пароля.",
         "BigLinux has been installed on your computer.": "BigLinux встановлено на ваш комп'ютер.",
         "BigLinux logo surrounded by slowly moving rings": "Логотип BigLinux в оточенні повільно рухомих кілець",
         "Choose the language": "Виберіть мову",
@@ -1221,6 +1275,8 @@ var byLanguage = {
     "zh": {
         "Account preview": "账户预览",
         "A required condition is not satisfied. Review the items below before continuing.": "有一项必要条件未满足。继续之前请检查下面的项目。",
+        "Automatic login is off: the password is asked when the computer starts.": "自动登录已关闭：计算机启动时会要求输入密码。",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "自动登录已开启：任何能实际接触这台计算机的人无需密码即可进入该账户。",
         "BigLinux has been installed on your computer.": "BigLinux 已安装到您的计算机上。",
         "BigLinux logo surrounded by slowly moving rings": "被缓慢转动的圆环环绕的 BigLinux 徽标",
         "Choose the language": "选择语言",
@@ -1266,6 +1322,8 @@ var byLanguage = {
     "zh_TW": {
         "Account preview": "帳號預覽",
         "A required condition is not satisfied. Review the items below before continuing.": "有一項必要條件未滿足。繼續之前請檢查下方的項目。",
+        "Automatic login is off: the password is asked when the computer starts.": "自動登入已關閉：電腦啟動時會要求輸入密碼。",
+        "Automatic login is on: anyone with physical access to this computer can enter the account without the password.": "自動登入已開啟：任何能實際接觸這台電腦的人都可以不用密碼進入該帳號。",
         "BigLinux has been installed on your computer.": "BigLinux 已安裝到您的電腦上。",
         "BigLinux logo surrounded by slowly moving rings": "被緩慢轉動的圓環環繞的 BigLinux 標誌",
         "Choose the language": "選擇語言",
