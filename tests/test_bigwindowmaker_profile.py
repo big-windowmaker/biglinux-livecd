@@ -160,6 +160,30 @@ def test_installer_icons_take_the_color_of_their_surface() -> None:
         assert "IconImage {" in (BRANDING / page).read_text(encoding="utf-8"), page
 
 
+def _style_rule(selector: str) -> dict[str, str]:
+    sheet = (BRANDING / "stylesheet.qss").read_text(encoding="utf-8")
+    body = re.search(rf"^{re.escape(selector)} \{{(.*?)\}}", sheet, re.M | re.S)
+    assert body, selector
+    return dict(re.findall(r"([\w-]+): ([^;]+);", body.group(1)))
+
+
+def test_installer_steps_yield_to_the_page() -> None:
+    # The map of the location page is 780 pixels wide and the window 896
+    # between the docks of a 1024 pixel screen.
+    steps = _style_rule('QQuickWidget[source$="calamares-sidebar.qml"]')
+    assert steps == {"min-width": "100px", "max-width": "190px"}
+
+
+def test_passphrase_fields_are_whole() -> None:
+    row = _style_rule("EncryptWidget")
+    field = _style_rule("EncryptWidget QLineEdit")
+    pixels = [
+        int(re.match(r"\d+", field[key]).group())
+        for key in ("min-height", "padding", "padding", "border", "border")
+    ]
+    assert row["min-height"] == row["max-height"] == f"{sum(pixels)}px"
+
+
 def test_installer_secondary_text_and_inks_meet_aa() -> None:
     # palette.placeholderText is the text at half alpha (about 3.5:1 on the
     # QTStep themes): no label uses it any more.

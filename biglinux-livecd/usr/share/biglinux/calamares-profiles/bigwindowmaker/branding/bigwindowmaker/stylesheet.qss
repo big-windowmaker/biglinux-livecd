@@ -13,6 +13,13 @@
     background-color: palette(window);
 }
 
+/* Calamares fixes the steps at 190 or 100 pixels from the size of the screen, which on
+   Wayland includes the docks. As a range, the steps yield to the page. */
+QQuickWidget[source$="calamares-sidebar.qml"] {
+    min-width: 100px;
+    max-width: 190px;
+}
+
 #mainApp QWidget,
 #mainApp QLabel {
     color: palette(window-text);
@@ -97,6 +104,12 @@ PartitionLabelsView {
  * without WA_StyledBackground, which means a background or a border set on the
  * class itself is never painted; what does take effect is styling the standard
  * widgets inside it. */
+/* Calamares fixes this height from the field without the padding below. */
+EncryptWidget {
+    min-height: 34px;
+    max-height: 34px;
+}
+
 EncryptWidget QCheckBox {
     padding: 4px 0;
     font-weight: bold;
