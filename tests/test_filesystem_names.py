@@ -42,11 +42,22 @@ def test_name_comes_from_the_disk(
     subprocess.run([*formatter, str(device)], capture_output=True, check=True)
 
     entry = {"device": str(device), "mountPoint": "/", "claimed": True}
-    storage = {"partitions": [{"fs": displayed, **entry}]}
+    # What Windows sets on its recovery partitions: required, no drive letter.
+    attributes = 0x8000000000000001
+    storage = {"partitions": [{"fs": displayed, "partattrs": attributes, **entry}]}
+
+    def insert(key: str, value: list[dict[str, object]]) -> None:
+        # The real one converts every number to a signed 64-bit integer.
+        for partition in value:
+            for number in partition.values():
+                if isinstance(number, int):
+                    number.to_bytes(8, signed=True)
+        storage[key] = value
+
     calamares = types.ModuleType("libcalamares")
     calamares.globalstorage = types.SimpleNamespace(
         value=lambda key: [dict(partition) for partition in storage[key]],
-        insert=storage.__setitem__,
+        insert=insert,
     )
     monkeypatch.setitem(sys.modules, "libcalamares", calamares)
     spec = importlib.util.spec_from_file_location(

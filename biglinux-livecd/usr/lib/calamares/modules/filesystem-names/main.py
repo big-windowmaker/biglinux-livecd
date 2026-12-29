@@ -24,17 +24,32 @@ def pretty_name():
 def run():
     partitions = libcalamares.globalstorage.value("partitions") or []
     for partition in partitions:
+        # The global storage takes signed 64-bit integers only, and bit 63 is set
+        # on Windows recovery partitions. No later job reads the attributes.
+        partition.pop("partattrs", None)
         device = partition["device"]
         if partition.get("luksMapperName"):
             device = "/dev/mapper/" + partition["luksMapperName"]
-        probe = subprocess.run(
-            ["blkid", "--probe", "--match-tag", "TYPE", "--output", "value", device],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            check=False,
-            timeout=60,
-        )
+        try:
+            probe = subprocess.run(
+                [
+                    "blkid",
+                    "--probe",
+                    "--match-tag",
+                    "TYPE",
+                    "--output",
+                    "value",
+                    device,
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=False,
+                timeout=60,
+            )
+        except subprocess.TimeoutExpired:
+            libcalamares.utils.warning(f"{device} did not answer, its name is kept")
+            continue
         # Nothing recognized: an unformatted partition keeps its name.
         if found := probe.stdout.strip().lower():
             partition["fs"] = JOB_NAMES.get(found, found)

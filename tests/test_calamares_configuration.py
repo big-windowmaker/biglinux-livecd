@@ -599,7 +599,7 @@ def test_profiles_make_luks_generation_explicit() -> None:
 def test_custom_jobs_have_mapping_configuration_files() -> None:
     profiles = REPOSITORY / "biglinux-livecd/usr/share/biglinux/calamares-profiles"
 
-    for profile in ("bigcommunity", "biglinux", "xivastudio"):
+    for profile in ("bigcommunity", "biglinux", "bigwindowmaker", "xivastudio"):
         for module in (
             "grubcfg-fix",
             "btrfs-fix",
