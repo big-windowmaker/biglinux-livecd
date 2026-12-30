@@ -74,10 +74,11 @@ def run() -> tuple[str, str] | None:
                     str(resolved),
                 ],
                 check=True,
+                stderr=subprocess.PIPE,
+                text=True,
             )
-        except (OSError, subprocess.CalledProcessError) as error:
-            return (
-                "Btrfs post-installation correction failed",
-                f"Could not defragment {resolved}: {error}",
-            )
+        except subprocess.CalledProcessError as error:
+            # An older kernel refuses --nocomp. GRUB reads the compressed files
+            # too, only slower: no reason to fail a finished installation.
+            libcalamares.utils.warning(f"Could not defragment {resolved}: {error.stderr}")
     return None

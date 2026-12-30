@@ -244,3 +244,26 @@ def test_installed_system_does_not_enable_dnsmasq() -> None:
     assert "dnsmasq" not in {u["name"] for u in units}
     enabled = {u["name"] for u in units if u["action"] == "enable"}
     assert {"ufw", "smb", "nmb"} <= enabled
+
+
+def test_automatic_login_reaches_only_wdm() -> None:
+    # O displaymanager do Calamares gravava a escolha na configuração do
+    # LightDM, que esta edição não executa: marcar a opção não tinha efeito.
+    settings = yaml.safe_load((PROFILE / "settings.conf").read_text(encoding="utf-8"))
+    jobs = next(phase["exec"] for phase in settings["sequence"] if "exec" in phase)
+    assert "displaymanager" not in jobs
+    assert not (PROFILE / "modules/displaymanager.conf").exists()
+    assert jobs.index("usersq") < jobs.index("wdm-autologin") < jobs.index("umount")
+    users = yaml.safe_load(
+        (PROFILE / "modules/usersq.conf").read_text(encoding="utf-8")
+    )
+    assert users["doAutologin"] is False
+
+
+def test_pages_warn_about_physical_access() -> None:
+    warning = "anyone with physical access to this computer can enter the account"
+    users = (BRANDING / "usersq.qml").read_text(encoding="utf-8")
+    summary = (BRANDING / "summaryq.qml").read_text(encoding="utf-8")
+    assert "visible: config.doAutoLogin" in users
+    assert warning in users and warning in summary
+    assert 'Global.value("autoLoginUser")' in summary

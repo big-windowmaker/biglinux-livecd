@@ -221,6 +221,7 @@ Page {
                     }
                     Label {
                         Layout.fillWidth: true
+                        visible: config.requirementsModel && !config.requirementsModel.satisfiedMandatory
                         text: root.tr("A required condition is not satisfied. Review the items below before continuing.")
                         wrapMode: Text.WordWrap
                     }
