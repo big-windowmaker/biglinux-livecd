@@ -27,10 +27,12 @@ def test_unsupported_defragment_only_warns(
     calamares.utils = types.SimpleNamespace(warning=warnings.append)
     monkeypatch.setitem(sys.modules, "libcalamares", calamares)
 
+    run_command = subprocess.run
+
     def refuse(argv: list[str], **options: object) -> subprocess.CompletedProcess[str]:
         if argv[0] == "/usr/bin/findmnt":
             return subprocess.CompletedProcess(argv, 0, stdout="btrfs\n")
-        raise subprocess.CalledProcessError(1, argv, stderr="Operation not supported")
+        return run_command(["sh", "-c", "echo Operation not supported >&2; exit 1"], **options)
 
     monkeypatch.setattr(subprocess, "run", refuse)
     spec = importlib.util.spec_from_file_location("btrfs_fix", MODULE)
